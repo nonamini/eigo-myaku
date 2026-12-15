@@ -1,0 +1,13 @@
+node_modules/
+dist/
+*.local
+
+# Internal AI/workspace files (not for public release)
+GEMINI.md
+HOW_TO_USE.md
+README_TEMPLATE.md
+docs/guidelines/
+docs/public_release_checklist.md
+docs/**/*_template.md
+.env*
+
