@@ -1,0 +1,5 @@
+{
+  "app": { "title": "Eigo-myaku", "tagline": "Grow your own vein of words" },
+  "tabs": { "training": "Training", "board": "Board", "thesaurus": "Thesaurus", "history": "History" },
+  "status": { "unlocked": "Unlocked words", "islands": "Islands", "continent": "Largest continent" }
+}
