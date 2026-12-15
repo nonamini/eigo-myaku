@@ -1,0 +1,5 @@
+{
+  "app": { "title": "英語脈", "tagline": "自分だけの言葉の鉱脈を育てよう" },
+  "tabs": { "training": "投入", "board": "開拓ボード", "thesaurus": "シソーラス", "history": "履歴" },
+  "status": { "unlocked": "解放単語数", "islands": "孤島数", "continent": "最大大陸サイズ" }
+}
