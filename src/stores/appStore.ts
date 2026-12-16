@@ -7,6 +7,10 @@ import { STARTER_PACK } from '../data/starterPack';
 import { CORE_CONCEPTS } from '../data/coreConcepts';
 import { buildImport } from '../domain/importWords';
 import type { ExtractedWord } from '../ai/schemas';
+import { runDeepDive } from '../ai/deepDive';
+import { buildDeepDive } from '../domain/deepDive';
+import { parseBackup } from '../domain/backup';
+import { settingsStorage } from '../storage/settings';
 import type { GraphEdge, GraphNode, PhrasalVerbNode, Sentence, WordNode } from '../types';
 
 const repo = new Repository(db);
@@ -31,6 +35,11 @@ interface AppState {
   /** Unlock a locked slot. `input` is required for hint / nohint modes. */
   solve: (slotId: string, mode: SolveMode, input?: string) => Promise<SolveOutcome>;
   dismissMerge: () => void;
+  /** AI processing 2: expand the network around a word (first time only). Throws GeminiError. */
+  deepDive: (id: string) => Promise<void>;
+  exportBackup: () => Promise<string>;
+  /** Merge a backup file's JSON text into the DB without overwriting existing progress. */
+  importBackup: (text: string) => Promise<{ nodes: number; edges: number; sentences: number }>;
   /** Commit confirmed extraction rows: create / unlock nodes, link cores, update sentence. */
   commitImport: (sentence: Sentence, selected: ExtractedWord[]) => Promise<void>;
   /** Persist a processed sentence to the history table. */
@@ -79,6 +88,37 @@ export const useAppStore = create<AppState>((set, get) => ({
       stats: after,
       mergeNotice: merge.merged ? { before: merge.islandsBefore, after: merge.islandsAfter } : null,
     });
+  },
+
+  async deepDive(id) {
+    const { nodes, edges, stats: before } = get();
+    const target = nodes.find((n) => n.id === id);
+    if (target?.type !== 'word' || target.isDeepDived) return;
+    const res = await runDeepDive({ apiKey: settingsStorage.getApiKey(), model: settingsStorage.getModel(), target });
+    const out = buildDeepDive(target, res, nodes, edges);
+    await repo.putNodes(out.nodes);
+    await repo.putEdges(out.edges);
+    const nextNodes = [...nodes.filter((n) => !out.nodes.some((x) => x.id === n.id)), ...out.nodes];
+    const nextEdges = [...edges, ...out.edges];
+    const after = computeStats(nextNodes, nextEdges);
+    const merge = detectMerge(before, after);
+    set({
+      nodes: nextNodes,
+      edges: nextEdges,
+      stats: after,
+      mergeNotice: merge.merged ? { before: merge.islandsBefore, after: merge.islandsAfter } : null,
+    });
+  },
+
+  async exportBackup() {
+    return JSON.stringify(await repo.exportAll(), null, 2);
+  },
+
+  async importBackup(text) {
+    const data = parseBackup(JSON.parse(text) as unknown);
+    const res = await repo.importMissing(data);
+    await get().load();
+    return res;
   },
 
   async solve(slotId, mode, input) {

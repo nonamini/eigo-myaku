@@ -7,7 +7,7 @@ export type MatchState = 'new' | 'known' | 'hidden';
 
 const isWord = (n: GraphNode): n is WordNode => n.type === 'word';
 
-function findWord(w: ExtractedWord, nodes: GraphNode[]): WordNode[] {
+export function findWord(w: ExtractedWord, nodes: GraphNode[]): WordNode[] {
   const lemma = normalizeLemma(w.lemma);
   return nodes.filter(
     (n): n is WordNode =>

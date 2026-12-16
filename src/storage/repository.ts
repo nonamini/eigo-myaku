@@ -25,14 +25,22 @@ export class Repository {
   }
 
   /** Import data without overwriting anything that already exists (keeps user progress). */
-  async importMissing(data: BackupData): Promise<{ nodes: number; edges: number }> {
+  async importMissing(data: BackupData): Promise<{ nodes: number; edges: number; sentences: number }> {
     const haveNodes = new Set(await this.db.nodes.toCollection().primaryKeys());
     const haveEdges = new Set(await this.db.edges.toCollection().primaryKeys());
     const nodes = data.nodes.filter((n) => !haveNodes.has(n.id));
     const edges = data.edges.filter((e) => !haveEdges.has(e.id));
     await this.db.nodes.bulkPut(nodes);
     await this.db.edges.bulkPut(edges);
-    return { nodes: nodes.length, edges: edges.length };
+    const haveSentences = new Set(await this.db.sentences.toCollection().primaryKeys());
+    const sentences = data.sentences.filter((s) => !haveSentences.has(s.id));
+    await this.db.sentences.bulkPut(sentences);
+    return { nodes: nodes.length, edges: edges.length, sentences: sentences.length };
+  }
+
+  async exportAll(): Promise<BackupData> {
+    const [nodes, edges, sentences] = await Promise.all([this.listNodes(), this.listEdges(), this.db.sentences.toArray()]);
+    return { version: 1, exportedAt: Date.now(), nodes, edges, sentences };
   }
 
   putSentence(sentence: Sentence): Promise<string> {
