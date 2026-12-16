@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { X } from 'lucide-react';
+import { X, Settings } from 'lucide-react';
 import { useAppStore } from '../stores/appStore';
 
 export default function Header() {
@@ -7,6 +7,12 @@ export default function Header() {
   const stats = useAppStore((s) => s.stats);
   const merge = useAppStore((s) => s.mergeNotice);
   const dismiss = useAppStore((s) => s.dismissMerge);
+  const tab = useAppStore((s) => s.tab);
+  const setTab = useAppStore((s) => s.setTab);
+  const unfocus = useAppStore((s) => s.unfocus);
+
+  const tabClass = (active: boolean): string =>
+    `px-3 py-2 text-sm ${active ? 'border-b-2 border-slate-800 font-semibold text-slate-800' : 'text-slate-500'}`;
 
   return (
     <header className="border-b border-slate-200 bg-white">
@@ -30,6 +36,29 @@ export default function Header() {
           </div>
         </dl>
       </div>
+      <nav className="mx-auto flex max-w-3xl items-center px-4">
+        <button type="button" className={tabClass(tab === 'training')} onClick={() => setTab('training')}>
+          {t('tabs.training')}
+        </button>
+        <button
+          type="button"
+          className={tabClass(tab === 'board')}
+          onClick={() => {
+            unfocus();
+            setTab('board');
+          }}
+        >
+          {t('tabs.board')}
+        </button>
+        <button
+          type="button"
+          className={`ml-auto ${tabClass(tab === 'settings')}`}
+          onClick={() => setTab('settings')}
+          aria-label={t('tabs.settings')}
+        >
+          <Settings size={16} />
+        </button>
+      </nav>
       {merge && (
         <div role="status" className="flex items-center justify-between bg-emerald-50 px-4 py-2 text-sm text-emerald-800">
           <span>{t('merge.notice', { before: merge.before, after: merge.after })}</span>

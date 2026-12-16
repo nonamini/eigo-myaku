@@ -1,0 +1,58 @@
+import { useState, type FormEvent } from 'react';
+import { useTranslation } from 'react-i18next';
+import { settingsStorage } from '../../storage/settings';
+import { DEFAULT_MODEL } from '../../ai/gemini';
+
+export default function SettingsView() {
+  const { t } = useTranslation();
+  const [key, setKey] = useState(settingsStorage.getApiKey());
+  const [model, setModel] = useState(settingsStorage.getModel());
+  const [saved, setSaved] = useState(false);
+
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    settingsStorage.setApiKey(key);
+    settingsStorage.setModel(model);
+    setSaved(true);
+  };
+
+  return (
+    <section className="mx-auto max-w-xl space-y-4 p-4">
+      <h2 className="text-lg font-semibold text-slate-800">{t('settings.title')}</h2>
+      <form onSubmit={submit} className="space-y-3 rounded-lg border border-slate-200 bg-white p-4">
+        <label className="block text-sm">
+          <span className="text-slate-700">{t('settings.apiKey')}</span>
+          <input
+            type="password"
+            autoComplete="off"
+            value={key}
+            onChange={(e) => {
+              setKey(e.target.value);
+              setSaved(false);
+            }}
+            className="mt-1 w-full rounded border border-slate-300 px-2 py-1"
+          />
+        </label>
+        <p className="text-xs text-slate-500">{t('settings.apiKeyNote')}</p>
+        <label className="block text-sm">
+          <span className="text-slate-700">{t('settings.model')}</span>
+          <input
+            value={model}
+            placeholder={DEFAULT_MODEL}
+            onChange={(e) => {
+              setModel(e.target.value);
+              setSaved(false);
+            }}
+            className="mt-1 w-full rounded border border-slate-300 px-2 py-1"
+          />
+        </label>
+        <div className="flex items-center gap-3">
+          <button type="submit" className="rounded bg-slate-800 px-3 py-1 text-sm text-white">
+            {t('settings.save')}
+          </button>
+          {saved && <span className="text-sm text-emerald-700">{t('settings.saved')}</span>}
+        </div>
+      </form>
+    </section>
+  );
+}

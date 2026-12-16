@@ -4,11 +4,11 @@ import { Repository } from '../storage/repository';
 import { computeStats, detectMerge, type FrontierStats } from '../domain/graph';
 import { judgeAnswer, mergeRank, type SolveMode } from '../domain/solve';
 import { STARTER_PACK } from '../data/starterPack';
-import type { GraphEdge, GraphNode, PhrasalVerbNode, WordNode } from '../types';
+import type { GraphEdge, GraphNode, PhrasalVerbNode, Sentence, WordNode } from '../types';
 
 const repo = new Repository(db);
 
-export type Tab = 'training' | 'board' | 'thesaurus' | 'history';
+export type Tab = 'training' | 'board' | 'thesaurus' | 'history' | 'settings';
 export type SolveOutcome = 'correct' | 'sibling' | 'miss';
 type Slot = WordNode | PhrasalVerbNode;
 
@@ -28,6 +28,8 @@ interface AppState {
   /** Unlock a locked slot. `input` is required for hint / nohint modes. */
   solve: (slotId: string, mode: SolveMode, input?: string) => Promise<SolveOutcome>;
   dismissMerge: () => void;
+  /** Persist a processed sentence to the history table. */
+  recordSentence: (sentence: Sentence) => Promise<void>;
 }
 
 const isSlot = (n: GraphNode | undefined): n is Slot => n?.type === 'word' || n?.type === 'phrasal_verb';
@@ -37,7 +39,7 @@ export const useAppStore = create<AppState>((set, get) => ({
   edges: [],
   stats: { unlockedCount: 0, islandCount: 0, largestContinent: 0 },
   loaded: false,
-  tab: 'board',
+  tab: 'training',
   focusId: null,
   mergeNotice: null,
 
@@ -88,4 +90,8 @@ export const useAppStore = create<AppState>((set, get) => ({
   },
 
   dismissMerge: () => set({ mergeNotice: null }),
+
+  async recordSentence(sentence) {
+    await repo.putSentence(sentence);
+  },
 }));

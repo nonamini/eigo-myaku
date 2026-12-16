@@ -1,62 +1,101 @@
 {
-  "app": {
-    "title": "英語脈",
-    "tagline": "自分だけの言葉の鉱脈を育てよう"
-  },
-  "tabs": {
-    "training": "投入",
-    "board": "開拓ボード",
-    "thesaurus": "シソーラス",
-    "history": "履歴"
-  },
-  "status": {
-    "unlocked": "解放単語数",
-    "islands": "孤島数",
-    "continent": "最大大陸サイズ"
-  },
-  "board": {
-    "emptyTitle": "まだ単語がありません",
-    "emptyBody": "スターターパックを読み込むと、基本動詞・句動詞・語源のサンプルで体験できます。",
-    "importStarter": "スターターパックを読み込む",
-    "unexplored": "未開拓",
-    "connections": "接続 {{count}}",
-    "locked": "未解読 {{count}}"
-  },
-  "focus": {
-    "back": "一覧へ戻る",
-    "core": "親コア",
-    "family": "ファミリー達成率 {{done}}/{{total}}",
-    "manner": "様態・兄弟語",
-    "phrasal": "句動詞・等価語",
-    "etymology": "語源・派生",
-    "none": "なし",
-    "type": {
-      "word": "単語",
-      "phrasal_verb": "句動詞",
-      "concept": "概念コア",
-      "morpheme": "語源パーツ"
-    },
-    "particle": "触媒: {{particle}} ({{core}})",
-    "members": "このコアの語"
-  },
-  "solve": {
-    "unknown": "???",
-    "auto": "開通する",
-    "modeHint": "ヒント付き",
-    "modeNoHint": "ノーヒント",
-    "placeholder": "英単語を入力",
-    "submit": "解読",
-    "miss": "一致しませんでした",
-    "sibling": "別の ??? を解読しました",
-    "correct": "解読成功"
-  },
-  "rank": {
-    "normal": "通常",
-    "silver": "銀",
-    "gold": "金"
-  },
-  "merge": {
-    "notice": "大陸が合流しました: 孤島 {{before}} → {{after}}",
-    "close": "閉じる"
-  }
+    "app":  {
+                "title":  "英語脈",
+                "tagline":  "自分だけの言葉の鉱脈を育てよう"
+            },
+    "tabs":  {
+                 "training":  "投入",
+                 "board":  "開拓ボード",
+                 "thesaurus":  "シソーラス",
+                 "history":  "履歴",
+                 "settings":  "設定"
+             },
+    "status":  {
+                   "unlocked":  "解放単語数",
+                   "islands":  "孤島数",
+                   "continent":  "最大大陸サイズ"
+               },
+    "board":  {
+                  "emptyTitle":  "まだ単語がありません",
+                  "emptyBody":  "スターターパックを読み込むと、基本動詞・句動詞・語源のサンプルで体験できます。",
+                  "importStarter":  "スターターパックを読み込む",
+                  "unexplored":  "未開拓",
+                  "connections":  "接続 {{count}}",
+                  "locked":  "未解読 {{count}}"
+              },
+    "focus":  {
+                  "back":  "一覧へ戻る",
+                  "core":  "親コア",
+                  "family":  "ファミリー達成率 {{done}}/{{total}}",
+                  "manner":  "様態・兄弟語",
+                  "phrasal":  "句動詞・等価語",
+                  "etymology":  "語源・派生",
+                  "none":  "なし",
+                  "type":  {
+                               "word":  "単語",
+                               "phrasal_verb":  "句動詞",
+                               "concept":  "概念コア",
+                               "morpheme":  "語源パーツ"
+                           },
+                  "particle":  "触媒: {{particle}} ({{core}})",
+                  "members":  "このコアの語"
+              },
+    "solve":  {
+                  "unknown":  "???",
+                  "auto":  "開通する",
+                  "modeHint":  "ヒント付き",
+                  "modeNoHint":  "ノーヒント",
+                  "placeholder":  "英単語を入力",
+                  "submit":  "解読",
+                  "miss":  "一致しませんでした",
+                  "sibling":  "別の ??? を解読しました",
+                  "correct":  "解読成功"
+              },
+    "rank":  {
+                 "normal":  "通常",
+                 "silver":  "銀",
+                 "gold":  "金"
+             },
+    "merge":  {
+                  "notice":  "大陸が合流しました: 孤島 {{before}} → {{after}}",
+                  "close":  "閉じる"
+              },
+    "settings":  {
+                     "apiKey":  "Gemini APIキー",
+                     "saved":  "保存しました",
+                     "save":  "保存",
+                     "model":  "モデル名",
+                     "apiKeyNote":  "キーはこのブラウザ内にのみ保存され、バックアップにも含まれません。Google AI Studio の無料枠キーを利用できます。",
+                     "title":  "設定"
+                 },
+    "training":  {
+                     "submit":  "AIに送る",
+                     "openSettings":  "設定を開く",
+                     "sending":  "処理中...",
+                     "mine":  "自力訳（任意）",
+                     "original":  "原文",
+                     "words":  "抽出された単語",
+                     "direction":  {
+                                       "ja_to_en":  "日→英（英訳）",
+                                       "en_to_ja":  "英→日（和訳）"
+                                   },
+                     "upgrade":  "語彙アップグレード提案",
+                     "noKey":  "AI機能を使うには Gemini APIキーの設定が必要です。",
+                     "error":  {
+                                   "rate_limit":  "無料枠のレート制限に達しました。しばらく待ってください。",
+                                   "unknown":  "予期しないエラーが発生しました。",
+                                   "invalid_key":  "APIキーが無効か、リクエストが拒否されました。",
+                                   "network":  "ネットワークエラーが発生しました。",
+                                   "no_key":  "APIキーが未設定です。",
+                                   "bad_response":  "AIの応答を解釈できませんでした。",
+                                   "http":  "サーバーエラーが発生しました。"
+                               },
+                     "verdict":  {
+                                     "close":  "惜しい",
+                                     "pass":  "合格",
+                                     "wrong":  "誤訳"
+                                 },
+                     "aiTranslation":  "AI訳",
+                     "verdictTitle":  "意味の通り"
+                 }
 }
