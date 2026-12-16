@@ -5,7 +5,13 @@ import { GeminiError } from '../../ai/gemini';
 import { InvalidAiResponseError, type Direction, type ProcessOneResult } from '../../ai/schemas';
 import { settingsStorage } from '../../storage/settings';
 import { useAppStore } from '../../stores/appStore';
-import { CORE_CONCEPTS } from '../../data/coreConcepts';
+import type { Sentence } from '../../types';
+import ImportConfirm from './ImportConfirm';
+
+interface Outcome {
+  result: ProcessOneResult;
+  sentence: Sentence;
+}
 
 export default function TrainingView() {
   const { t } = useTranslation();
@@ -17,7 +23,7 @@ export default function TrainingView() {
   const [mine, setMine] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [result, setResult] = useState<ProcessOneResult | null>(null);
+  const [outcome, setOutcome] = useState<Outcome | null>(null);
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
@@ -32,8 +38,7 @@ export default function TrainingView() {
         direction,
         userTranslation: mine,
       });
-      setResult(res);
-      await recordSentence({
+      const sentence: Sentence = {
         id: `sent_${Date.now()}`,
         direction,
         original: original.trim(),
@@ -43,9 +48,11 @@ export default function TrainingView() {
         ...(res.upgradeSuggestion ? { upgradeSuggestion: res.upgradeSuggestion } : {}),
         wordIds: [],
         createdAt: Date.now(),
-      });
+      };
+      await recordSentence(sentence);
+      setOutcome({ result: res, sentence });
     } catch (err) {
-      setResult(null);
+      setOutcome(null);
       if (err instanceof GeminiError) setError(t(`training.error.${err.kind}`));
       else if (err instanceof InvalidAiResponseError) setError(t('training.error.bad_response'));
       else setError(t('training.error.unknown'));
@@ -54,8 +61,8 @@ export default function TrainingView() {
     }
   };
 
-  const coreLabel = (id: string | null): string => CORE_CONCEPTS.find((c) => c.id === id)?.labelJa ?? '-';
   const noKey = settingsStorage.getApiKey() === '';
+  const result = outcome?.result ?? null;
 
   return (
     <section className="mx-auto max-w-3xl space-y-4 p-4">
@@ -109,7 +116,7 @@ export default function TrainingView() {
 
       {error && <p role="alert" className="rounded bg-red-50 p-3 text-sm text-red-700">{error}</p>}
 
-      {result && (
+      {outcome && result && (
         <div className="space-y-3 rounded-lg border border-slate-200 bg-white p-4">
           <div>
             <h3 className="text-xs font-semibold text-slate-500">{t('training.aiTranslation')}</h3>
@@ -127,20 +134,7 @@ export default function TrainingView() {
               <p className="text-slate-800">{result.upgradeSuggestion}</p>
             </div>
           )}
-          <div>
-            <h3 className="text-xs font-semibold text-slate-500">{t('training.words')}</h3>
-            <ul className="mt-1 divide-y divide-slate-100 text-sm">
-              {result.words.map((w) => (
-                <li key={`${w.surface}-${w.lemma}`} className="flex justify-between py-1">
-                  <span>
-                    <span className="font-semibold text-slate-800">{w.lemma}</span>{' '}
-                    <span className="text-slate-500">{w.jaSummary}</span>
-                  </span>
-                  <span className="text-xs text-slate-400">{coreLabel(w.coreConceptId)}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <ImportConfirm key={outcome.sentence.id} sentence={outcome.sentence} words={result.words} />
         </div>
       )}
     </section>

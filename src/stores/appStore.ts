@@ -4,6 +4,9 @@ import { Repository } from '../storage/repository';
 import { computeStats, detectMerge, type FrontierStats } from '../domain/graph';
 import { judgeAnswer, mergeRank, type SolveMode } from '../domain/solve';
 import { STARTER_PACK } from '../data/starterPack';
+import { CORE_CONCEPTS } from '../data/coreConcepts';
+import { buildImport } from '../domain/importWords';
+import type { ExtractedWord } from '../ai/schemas';
 import type { GraphEdge, GraphNode, PhrasalVerbNode, Sentence, WordNode } from '../types';
 
 const repo = new Repository(db);
@@ -28,6 +31,8 @@ interface AppState {
   /** Unlock a locked slot. `input` is required for hint / nohint modes. */
   solve: (slotId: string, mode: SolveMode, input?: string) => Promise<SolveOutcome>;
   dismissMerge: () => void;
+  /** Commit confirmed extraction rows: create / unlock nodes, link cores, update sentence. */
+  commitImport: (sentence: Sentence, selected: ExtractedWord[]) => Promise<void>;
   /** Persist a processed sentence to the history table. */
   recordSentence: (sentence: Sentence) => Promise<void>;
 }
@@ -44,6 +49,7 @@ export const useAppStore = create<AppState>((set, get) => ({
   mergeNotice: null,
 
   async load() {
+    await repo.importMissing({ version: 1, exportedAt: 0, nodes: [...CORE_CONCEPTS], edges: [], sentences: [] });
     const [nodes, edges] = await Promise.all([repo.listNodes(), repo.listEdges()]);
     set({ nodes, edges, stats: computeStats(nodes, edges), loaded: true });
   },
@@ -55,6 +61,24 @@ export const useAppStore = create<AppState>((set, get) => ({
   async importStarter() {
     await repo.importMissing(STARTER_PACK);
     await get().load();
+  },
+
+  async commitImport(sentence, selected) {
+    const { nodes, edges, stats: before } = get();
+    const res = buildImport(selected, nodes, edges, sentence);
+    await repo.putNodes(res.nodes);
+    await repo.putEdges(res.edges);
+    await repo.putSentence({ ...sentence, wordIds: res.wordIds });
+    const nextNodes = [...nodes.filter((n) => !res.nodes.some((x) => x.id === n.id)), ...res.nodes];
+    const nextEdges = [...edges, ...res.edges];
+    const after = computeStats(nextNodes, nextEdges);
+    const merge = detectMerge(before, after);
+    set({
+      nodes: nextNodes,
+      edges: nextEdges,
+      stats: after,
+      mergeNotice: merge.merged ? { before: merge.islandsBefore, after: merge.islandsAfter } : null,
+    });
   },
 
   async solve(slotId, mode, input) {
