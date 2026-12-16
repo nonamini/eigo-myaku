@@ -1,101 +1,113 @@
 {
-    "app":  {
-                "title":  "Eigo-myaku",
-                "tagline":  "Grow your own vein of words"
-            },
-    "tabs":  {
-                 "training":  "Training",
-                 "board":  "Board",
-                 "thesaurus":  "Thesaurus",
-                 "history":  "History",
-                 "settings":  "Settings"
-             },
-    "status":  {
-                   "unlocked":  "Unlocked words",
-                   "islands":  "Islands",
-                   "continent":  "Largest continent"
-               },
-    "board":  {
-                  "emptyTitle":  "No words yet",
-                  "emptyBody":  "Load the starter pack to try sample verbs, phrasal verbs and word roots.",
-                  "importStarter":  "Load starter pack",
-                  "unexplored":  "Unexplored",
-                  "connections":  "Links {{count}}",
-                  "locked":  "Hidden {{count}}"
-              },
-    "focus":  {
-                  "back":  "Back to list",
-                  "core":  "Core concept",
-                  "family":  "Family progress {{done}}/{{total}}",
-                  "manner":  "Manner / sibling words",
-                  "phrasal":  "Phrasal verbs / equivalents",
-                  "etymology":  "Etymology / derived",
-                  "none":  "None",
-                  "type":  {
-                               "word":  "Word",
-                               "phrasal_verb":  "Phrasal verb",
-                               "concept":  "Core concept",
-                               "morpheme":  "Word part"
-                           },
-                  "particle":  "Particle: {{particle}} ({{core}})",
-                  "members":  "Words in this core"
-              },
-    "solve":  {
-                  "unknown":  "???",
-                  "auto":  "Reveal",
-                  "modeHint":  "With hint",
-                  "modeNoHint":  "No hint",
-                  "placeholder":  "Type the English word",
-                  "submit":  "Decode",
-                  "miss":  "No match",
-                  "sibling":  "Decoded another ??? slot",
-                  "correct":  "Decoded"
-              },
-    "rank":  {
-                 "normal":  "Normal",
-                 "silver":  "Silver",
-                 "gold":  "Gold"
-             },
-    "merge":  {
-                  "notice":  "Continents merged: islands {{before}} → {{after}}",
-                  "close":  "Close"
-              },
-    "settings":  {
-                     "apiKey":  "Gemini API key",
-                     "saved":  "Saved",
-                     "save":  "Save",
-                     "model":  "Model name",
-                     "apiKeyNote":  "The key is stored only in this browser and is never included in backups. A free Google AI Studio key works.",
-                     "title":  "Settings"
-                 },
-    "training":  {
-                     "submit":  "Send to AI",
-                     "openSettings":  "Open settings",
-                     "sending":  "Processing...",
-                     "mine":  "Your translation (optional)",
-                     "original":  "Original text",
-                     "words":  "Extracted words",
-                     "direction":  {
-                                       "ja_to_en":  "JA → EN (compose)",
-                                       "en_to_ja":  "EN → JA (translate)"
-                                   },
-                     "upgrade":  "Vocabulary upgrade",
-                     "noKey":  "A Gemini API key is required for AI features.",
-                     "error":  {
-                                   "rate_limit":  "Free-tier rate limit reached. Please wait a bit.",
-                                   "unknown":  "An unexpected error occurred.",
-                                   "invalid_key":  "The API key is invalid or the request was rejected.",
-                                   "network":  "A network error occurred.",
-                                   "no_key":  "API key is not set.",
-                                   "bad_response":  "Could not read the AI response.",
-                                   "http":  "A server error occurred."
-                               },
-                     "verdict":  {
-                                     "close":  "Close",
-                                     "pass":  "Pass",
-                                     "wrong":  "Incorrect"
-                                 },
-                     "aiTranslation":  "AI translation",
-                     "verdictTitle":  "Meaning"
-                 }
+  "app": {
+    "title": "Eigo-myaku",
+    "tagline": "Grow your own vein of words"
+  },
+  "tabs": {
+    "training": "Training",
+    "board": "Board",
+    "thesaurus": "Thesaurus",
+    "history": "History",
+    "settings": "Settings"
+  },
+  "status": {
+    "unlocked": "Unlocked words",
+    "islands": "Islands",
+    "continent": "Largest continent"
+  },
+  "board": {
+    "emptyTitle": "No words yet",
+    "emptyBody": "Load the starter pack to try sample verbs, phrasal verbs and word roots.",
+    "importStarter": "Load starter pack",
+    "unexplored": "Unexplored",
+    "connections": "Links {{count}}",
+    "locked": "Hidden {{count}}"
+  },
+  "focus": {
+    "back": "Back to list",
+    "core": "Core concept",
+    "family": "Family progress {{done}}/{{total}}",
+    "manner": "Manner / sibling words",
+    "phrasal": "Phrasal verbs / equivalents",
+    "etymology": "Etymology / derived",
+    "none": "None",
+    "type": {
+      "word": "Word",
+      "phrasal_verb": "Phrasal verb",
+      "concept": "Core concept",
+      "morpheme": "Word part"
+    },
+    "particle": "Particle: {{particle}} ({{core}})",
+    "members": "Words in this core",
+    "particleOnly": "Particle: {{particle}}"
+  },
+  "solve": {
+    "unknown": "???",
+    "auto": "Reveal",
+    "modeHint": "With hint",
+    "modeNoHint": "No hint",
+    "placeholder": "Type the English word",
+    "submit": "Decode",
+    "miss": "No match",
+    "sibling": "Decoded another ??? slot",
+    "correct": "Decoded"
+  },
+  "rank": {
+    "normal": "Normal",
+    "silver": "Silver",
+    "gold": "Gold"
+  },
+  "merge": {
+    "notice": "Continents merged: islands {{before}} → {{after}}",
+    "close": "Close"
+  },
+  "settings": {
+    "apiKey": "Gemini API key",
+    "saved": "Saved",
+    "save": "Save",
+    "model": "Model name",
+    "apiKeyNote": "The key is stored only in this browser and is never included in backups. A free Google AI Studio key works.",
+    "title": "Settings"
+  },
+  "training": {
+    "submit": "Send to AI",
+    "openSettings": "Open settings",
+    "sending": "Processing...",
+    "mine": "Your translation (optional)",
+    "original": "Original text",
+    "words": "Extracted words",
+    "direction": {
+      "ja_to_en": "JA → EN (compose)",
+      "en_to_ja": "EN → JA (translate)"
+    },
+    "upgrade": "Vocabulary upgrade",
+    "noKey": "A Gemini API key is required for AI features.",
+    "error": {
+      "rate_limit": "Free-tier rate limit reached. Please wait a bit.",
+      "unknown": "An unexpected error occurred.",
+      "invalid_key": "The API key is invalid or the request was rejected.",
+      "network": "A network error occurred.",
+      "no_key": "API key is not set.",
+      "bad_response": "Could not read the AI response.",
+      "http": "A server error occurred."
+    },
+    "verdict": {
+      "close": "Close",
+      "pass": "Pass",
+      "wrong": "Incorrect"
+    },
+    "aiTranslation": "AI translation",
+    "verdictTitle": "Meaning"
+  },
+  "import": {
+    "title": "Import review",
+    "help": "Only checked words are added. Known words are dimmed; check one if it is used in a new sense.",
+    "known": "Known",
+    "hidden": "Auto-reveal",
+    "join": "Join as phrasal verb",
+    "joinHint": "Press the join button on the word to combine with.",
+    "confirm": "Import {{count}} words",
+    "done": "Imported to the board.",
+    "toBoard": "Open board"
+  }
 }

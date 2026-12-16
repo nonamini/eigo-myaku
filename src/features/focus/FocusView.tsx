@@ -86,7 +86,7 @@ export default function FocusView({ focusId }: { focusId: string }) {
         )}
         {center.type === 'phrasal_verb' && (
           <p className="mt-2 text-sm text-slate-600">
-            {t('focus.particle', { particle: center.particle, core: center.particleCoreJa })}
+            {center.particleCoreJa ? t('focus.particle', { particle: center.particle, core: center.particleCoreJa }) : t('focus.particleOnly', { particle: center.particle })}
           </p>
         )}
       </article>
