@@ -1,11 +1,22 @@
-import { useTranslation } from 'react-i18next';
+import { useEffect } from 'react';
+import Header from './components/Header';
+import BoardView from './features/board/BoardView';
+import FocusView from './features/focus/FocusView';
+import { useAppStore } from './stores/appStore';
 
 export default function App() {
-  const { t } = useTranslation();
+  const load = useAppStore((s) => s.load);
+  const loaded = useAppStore((s) => s.loaded);
+  const focusId = useAppStore((s) => s.focusId);
+
+  useEffect(() => {
+    void load();
+  }, [load]);
+
   return (
-    <main className="min-h-screen bg-slate-50 p-6">
-      <h1 className="text-2xl font-bold text-slate-800">{t('app.title')}</h1>
-      <p className="text-slate-500">{t('app.tagline')}</p>
-    </main>
+    <div className="min-h-screen bg-slate-50">
+      <Header />
+      <main>{loaded && (focusId ? <FocusView focusId={focusId} /> : <BoardView />)}</main>
+    </div>
   );
 }

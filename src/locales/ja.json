@@ -1,5 +1,62 @@
 {
-  "app": { "title": "英語脈", "tagline": "自分だけの言葉の鉱脈を育てよう" },
-  "tabs": { "training": "投入", "board": "開拓ボード", "thesaurus": "シソーラス", "history": "履歴" },
-  "status": { "unlocked": "解放単語数", "islands": "孤島数", "continent": "最大大陸サイズ" }
+  "app": {
+    "title": "英語脈",
+    "tagline": "自分だけの言葉の鉱脈を育てよう"
+  },
+  "tabs": {
+    "training": "投入",
+    "board": "開拓ボード",
+    "thesaurus": "シソーラス",
+    "history": "履歴"
+  },
+  "status": {
+    "unlocked": "解放単語数",
+    "islands": "孤島数",
+    "continent": "最大大陸サイズ"
+  },
+  "board": {
+    "emptyTitle": "まだ単語がありません",
+    "emptyBody": "スターターパックを読み込むと、基本動詞・句動詞・語源のサンプルで体験できます。",
+    "importStarter": "スターターパックを読み込む",
+    "unexplored": "未開拓",
+    "connections": "接続 {{count}}",
+    "locked": "未解読 {{count}}"
+  },
+  "focus": {
+    "back": "一覧へ戻る",
+    "core": "親コア",
+    "family": "ファミリー達成率 {{done}}/{{total}}",
+    "manner": "様態・兄弟語",
+    "phrasal": "句動詞・等価語",
+    "etymology": "語源・派生",
+    "none": "なし",
+    "type": {
+      "word": "単語",
+      "phrasal_verb": "句動詞",
+      "concept": "概念コア",
+      "morpheme": "語源パーツ"
+    },
+    "particle": "触媒: {{particle}} ({{core}})",
+    "members": "このコアの語"
+  },
+  "solve": {
+    "unknown": "???",
+    "auto": "開通する",
+    "modeHint": "ヒント付き",
+    "modeNoHint": "ノーヒント",
+    "placeholder": "英単語を入力",
+    "submit": "解読",
+    "miss": "一致しませんでした",
+    "sibling": "別の ??? を解読しました",
+    "correct": "解読成功"
+  },
+  "rank": {
+    "normal": "通常",
+    "silver": "銀",
+    "gold": "金"
+  },
+  "merge": {
+    "notice": "大陸が合流しました: 孤島 {{before}} → {{after}}",
+    "close": "閉じる"
+  }
 }
