@@ -39,7 +39,9 @@
     },
     "particle": "触媒: {{particle}} ({{core}})",
     "members": "このコアの語",
-    "particleOnly": "触媒: {{particle}}"
+    "particleOnly": "触媒: {{particle}}",
+    "dig": "掘る",
+    "digging": "掘っています..."
   },
   "solve": {
     "unknown": "???",
@@ -109,5 +111,13 @@
     "confirm": "{{count}}語を取り込む",
     "done": "盤面に取り込みました。",
     "toBoard": "開拓ボードを見る"
+  },
+  "backup": {
+    "title": "バックアップ",
+    "note": "データはこのブラウザ内にあります。JSONで書き出して端末移行や保管ができます。読み込みは既存の進捗を上書きせず、足りないデータだけ追加します。APIキーは含まれません。",
+    "export": "書き出す",
+    "import": "読み込む",
+    "imported": "読み込みました（単語 {{nodes}}・接続 {{edges}}・履歴 {{sentences}}）",
+    "invalid": "バックアップファイルの形式が正しくありません。"
   }
 }

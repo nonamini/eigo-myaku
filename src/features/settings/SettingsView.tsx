@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { settingsStorage } from '../../storage/settings';
 import { DEFAULT_MODEL } from '../../ai/gemini';
+import BackupSection from './BackupSection';
 
 export default function SettingsView() {
   const { t } = useTranslation();
@@ -53,6 +54,7 @@ export default function SettingsView() {
           {saved && <span className="text-sm text-emerald-700">{t('settings.saved')}</span>}
         </div>
       </form>
+      <BackupSection />
     </section>
   );
 }

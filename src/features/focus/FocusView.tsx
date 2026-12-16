@@ -4,6 +4,7 @@ import { useAppStore } from '../../stores/appStore';
 import type { GraphEdge, GraphNode, Relation } from '../../types';
 import { nodeLabel, nodeSummary } from '../../components/nodeDisplay';
 import NeighborCard from './NeighborCard';
+import DeepDiveButton from './DeepDiveButton';
 
 interface Neighbor {
   node: GraphNode;
@@ -89,6 +90,7 @@ export default function FocusView({ focusId }: { focusId: string }) {
             {center.particleCoreJa ? t('focus.particle', { particle: center.particle, core: center.particleCoreJa }) : t('focus.particleOnly', { particle: center.particle })}
           </p>
         )}
+        {center.type === 'word' && !center.isDeepDived && <DeepDiveButton id={center.id} />}
       </article>
 
       {sections.map((s) => {

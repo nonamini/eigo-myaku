@@ -39,7 +39,9 @@
     },
     "particle": "Particle: {{particle}} ({{core}})",
     "members": "Words in this core",
-    "particleOnly": "Particle: {{particle}}"
+    "particleOnly": "Particle: {{particle}}",
+    "dig": "Dig deeper",
+    "digging": "Digging..."
   },
   "solve": {
     "unknown": "???",
@@ -109,5 +111,13 @@
     "confirm": "Import {{count}} words",
     "done": "Imported to the board.",
     "toBoard": "Open board"
+  },
+  "backup": {
+    "title": "Backup",
+    "note": "Your data lives in this browser. Export JSON to move or keep it. Import never overwrites existing progress; it only adds what is missing. API keys are not included.",
+    "export": "Export",
+    "import": "Import",
+    "imported": "Imported (words {{nodes}}, links {{edges}}, history {{sentences}})",
+    "invalid": "The backup file format is not valid."
   }
 }
