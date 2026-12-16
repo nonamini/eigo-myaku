@@ -2,12 +2,15 @@ import { useEffect } from 'react';
 import Header from './components/Header';
 import BoardView from './features/board/BoardView';
 import FocusView from './features/focus/FocusView';
+import TrainingView from './features/training/TrainingView';
+import SettingsView from './features/settings/SettingsView';
 import { useAppStore } from './stores/appStore';
 
 export default function App() {
   const load = useAppStore((s) => s.load);
   const loaded = useAppStore((s) => s.loaded);
   const focusId = useAppStore((s) => s.focusId);
+  const tab = useAppStore((s) => s.tab);
 
   useEffect(() => {
     void load();
@@ -16,7 +19,11 @@ export default function App() {
   return (
     <div className="min-h-screen bg-slate-50">
       <Header />
-      <main>{loaded && (focusId ? <FocusView focusId={focusId} /> : <BoardView />)}</main>
+      <main>
+        {loaded && tab === 'training' && <TrainingView />}
+        {loaded && tab === 'settings' && <SettingsView />}
+        {loaded && tab === 'board' && (focusId ? <FocusView focusId={focusId} /> : <BoardView />)}
+      </main>
     </div>
   );
 }
