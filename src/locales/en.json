@@ -1,5 +1,62 @@
 {
-  "app": { "title": "Eigo-myaku", "tagline": "Grow your own vein of words" },
-  "tabs": { "training": "Training", "board": "Board", "thesaurus": "Thesaurus", "history": "History" },
-  "status": { "unlocked": "Unlocked words", "islands": "Islands", "continent": "Largest continent" }
+  "app": {
+    "title": "Eigo-myaku",
+    "tagline": "Grow your own vein of words"
+  },
+  "tabs": {
+    "training": "Training",
+    "board": "Board",
+    "thesaurus": "Thesaurus",
+    "history": "History"
+  },
+  "status": {
+    "unlocked": "Unlocked words",
+    "islands": "Islands",
+    "continent": "Largest continent"
+  },
+  "board": {
+    "emptyTitle": "No words yet",
+    "emptyBody": "Load the starter pack to try sample verbs, phrasal verbs and word roots.",
+    "importStarter": "Load starter pack",
+    "unexplored": "Unexplored",
+    "connections": "Links {{count}}",
+    "locked": "Hidden {{count}}"
+  },
+  "focus": {
+    "back": "Back to list",
+    "core": "Core concept",
+    "family": "Family progress {{done}}/{{total}}",
+    "manner": "Manner / sibling words",
+    "phrasal": "Phrasal verbs / equivalents",
+    "etymology": "Etymology / derived",
+    "none": "None",
+    "type": {
+      "word": "Word",
+      "phrasal_verb": "Phrasal verb",
+      "concept": "Core concept",
+      "morpheme": "Word part"
+    },
+    "particle": "Particle: {{particle}} ({{core}})",
+    "members": "Words in this core"
+  },
+  "solve": {
+    "unknown": "???",
+    "auto": "Reveal",
+    "modeHint": "With hint",
+    "modeNoHint": "No hint",
+    "placeholder": "Type the English word",
+    "submit": "Decode",
+    "miss": "No match",
+    "sibling": "Decoded another ??? slot",
+    "correct": "Decoded"
+  },
+  "rank": {
+    "normal": "Normal",
+    "silver": "Silver",
+    "gold": "Gold"
+  },
+  "merge": {
+    "notice": "Continents merged: islands {{before}} → {{after}}",
+    "close": "Close"
+  }
 }
