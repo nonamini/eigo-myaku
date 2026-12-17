@@ -26,6 +26,7 @@ interface AppState {
   edges: GraphEdge[];
   stats: FrontierStats;
   loaded: boolean;
+  sentences: Sentence[];
   tab: Tab;
   focusId: string | null;
   mergeNotice: { before: number; after: number } | null;
@@ -57,6 +58,7 @@ export const useAppStore = create<AppState>((set, get) => ({
   edges: [],
   stats: { unlockedCount: 0, islandCount: 0, largestContinent: 0 },
   loaded: false,
+  sentences: [],
   tab: 'training',
   focusId: null,
   mergeNotice: null,
@@ -64,7 +66,8 @@ export const useAppStore = create<AppState>((set, get) => ({
   async load() {
     await repo.importMissing({ version: 1, exportedAt: 0, nodes: [...CORE_CONCEPTS], edges: [], sentences: [] });
     const [nodes, edges] = await Promise.all([repo.listNodes(), repo.listEdges()]);
-    set({ nodes, edges, stats: computeStats(nodes, edges), loaded: true });
+    const sentences = await repo.listSentences();
+    set({ nodes, edges, sentences, stats: computeStats(nodes, edges), loaded: true });
   },
 
   setTab: (tab) => set({ tab }),
@@ -81,7 +84,9 @@ export const useAppStore = create<AppState>((set, get) => ({
     const res = buildImport(selected, nodes, edges, sentence);
     await repo.putNodes(res.nodes);
     await repo.putEdges(res.edges);
-    await repo.putSentence({ ...sentence, wordIds: res.wordIds });
+    const updatedSentence: Sentence = { ...sentence, wordIds: res.wordIds };
+    await repo.putSentence(updatedSentence);
+    set({ sentences: [updatedSentence, ...get().sentences.filter((x) => x.id !== sentence.id)] });
     const nextNodes = [...nodes.filter((n) => !res.nodes.some((x) => x.id === n.id)), ...res.nodes];
     const nextEdges = [...edges, ...res.edges];
     const after = computeStats(nextNodes, nextEdges);
@@ -194,5 +199,6 @@ export const useAppStore = create<AppState>((set, get) => ({
 
   async recordSentence(sentence) {
     await repo.putSentence(sentence);
+    set({ sentences: [sentence, ...get().sentences.filter((x) => x.id !== sentence.id)] });
   },
 }));
