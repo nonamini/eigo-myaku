@@ -119,5 +119,11 @@
     "import": "Import",
     "imported": "Imported (words {{nodes}}, links {{edges}}, history {{sentences}})",
     "invalid": "The backup file format is not valid."
+  },
+  "assist": {
+    "ruby": "Readings for words you already know",
+    "radar": "Cards you may be able to use",
+    "matched": "Matched: {{key}}",
+    "phrasal": "Highlighted words may form a phrasal verb. Think of them as one unit."
   }
 }

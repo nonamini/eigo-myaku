@@ -9,3 +9,4 @@ Runtime dependencies (all permissive; see each package for full text):
 | zustand | MIT |
 | dexie | Apache-2.0 |
 | lucide-react | ISC |
+| compromise | MIT |

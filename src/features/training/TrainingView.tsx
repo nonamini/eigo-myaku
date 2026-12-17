@@ -7,6 +7,7 @@ import { settingsStorage } from '../../storage/settings';
 import { useAppStore } from '../../stores/appStore';
 import type { Sentence } from '../../types';
 import ImportConfirm from './ImportConfirm';
+import AssistPanel from './AssistPanel';
 
 interface Outcome {
   result: ProcessOneResult;
@@ -96,6 +97,7 @@ export default function TrainingView() {
             className="mt-1 w-full rounded border border-slate-300 px-2 py-1"
           />
         </label>
+        <AssistPanel direction={direction} text={original} />
         <label className="block text-sm">
           <span className="text-slate-700">{t('training.mine')}</span>
           <textarea
