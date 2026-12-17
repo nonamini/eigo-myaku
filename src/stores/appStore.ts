@@ -11,6 +11,8 @@ import { runDeepDive } from '../ai/deepDive';
 import { buildDeepDive } from '../domain/deepDive';
 import { parseBackup } from '../domain/backup';
 import { settingsStorage } from '../storage/settings';
+import { runJudge, type JudgeResult } from '../ai/judge';
+import { buildExSlot } from '../domain/exSlot';
 import type { GraphEdge, GraphNode, PhrasalVerbNode, Sentence, WordNode } from '../types';
 
 const repo = new Repository(db);
@@ -35,6 +37,8 @@ interface AppState {
   /** Unlock a locked slot. `input` is required for hint / nohint modes. */
   solve: (slotId: string, mode: SolveMode, input?: string) => Promise<SolveOutcome>;
   dismissMerge: () => void;
+  /** Ask the AI whether a locally-missed answer is a valid alternative; if so add it as an EX slot. Throws GeminiError. */
+  judgeAlternative: (slotId: string, input: string) => Promise<JudgeResult>;
   /** AI processing 2: expand the network around a word (first time only). Throws GeminiError. */
   deepDive: (id: string) => Promise<void>;
   exportBackup: () => Promise<string>;
@@ -119,6 +123,39 @@ export const useAppStore = create<AppState>((set, get) => ({
     const res = await repo.importMissing(data);
     await get().load();
     return res;
+  },
+
+  async judgeAlternative(slotId, input) {
+    const { nodes, edges, stats: before } = get();
+    const target = nodes.find((n) => n.id === slotId);
+    if (target?.type !== 'word' || target.status !== 'locked') throw new Error('not a locked word slot');
+    const parentEdge = edges.find((e) => e.target === slotId && e.relation === 'MODIFIED_BY');
+    const parent = parentEdge ? nodes.find((n) => n.id === parentEdge.source) : undefined;
+    const verdict = await runJudge({
+      apiKey: settingsStorage.getApiKey(),
+      model: settingsStorage.getModel(),
+      context: {
+        parentLemma: parent?.type === 'word' ? parent.lemma : null,
+        modifierJa: parentEdge?.modifier?.ja ?? '',
+        target,
+        input,
+      },
+    });
+    if (!verdict.valid) return verdict;
+    const out = buildExSlot(target, verdict, nodes, edges);
+    await repo.putNodes(out.nodes);
+    await repo.putEdges(out.edges);
+    const nextNodes = [...nodes.filter((n) => !out.nodes.some((x) => x.id === n.id)), ...out.nodes];
+    const nextEdges = [...edges, ...out.edges];
+    const after = computeStats(nextNodes, nextEdges);
+    const merge = detectMerge(before, after);
+    set({
+      nodes: nextNodes,
+      edges: nextEdges,
+      stats: after,
+      mergeNotice: merge.merged ? { before: merge.islandsBefore, after: merge.islandsAfter } : null,
+    });
+    return verdict;
   },
 
   async solve(slotId, mode, input) {

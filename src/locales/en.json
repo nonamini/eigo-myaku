@@ -125,5 +125,12 @@
     "radar": "Cards you may be able to use",
     "matched": "Matched: {{key}}",
     "phrasal": "Highlighted words may form a phrasal verb. Think of them as one unit."
+  },
+  "judge": {
+    "ask": "Ask AI if this is a valid alternative",
+    "asking": "Judging...",
+    "accepted": "\"{{word}}\" is a valid alternative. Added as an unexpected find.",
+    "rejected": "Not accepted as an alternative.",
+    "ex": "EX"
   }
 }
