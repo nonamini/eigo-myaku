@@ -17,6 +17,7 @@
   "type": "module",
   "private": true,
   "dependencies": {
+    "compromise": "^14.21.0",
     "dexie": "^4.4.7",
     "i18next": "^27.2.13",
     "lucide-react": "^1.92.0",
