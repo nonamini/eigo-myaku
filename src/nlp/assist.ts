@@ -88,7 +88,7 @@ export function annotateEnglish(text: string, nodes: GraphNode[], lemmasOf: Lemm
 
 /* ---------- Japanese -> English radar ---------- */
 
-const toHiragana = (s: string): string =>
+export const toHiragana = (s: string): string =>
   s.replace(/[\u30a1-\u30f6]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60)).replace(/\s+/g, '');
 
 const VERB_ENDINGS = /[るうくぐすつぬぶむ]$/;

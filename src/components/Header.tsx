@@ -50,6 +50,12 @@ export default function Header() {
         >
           {t('tabs.board')}
         </button>
+        <button type="button" className={tabClass(tab === 'thesaurus')} onClick={() => setTab('thesaurus')}>
+          {t('tabs.thesaurus')}
+        </button>
+        <button type="button" className={tabClass(tab === 'history')} onClick={() => setTab('history')}>
+          {t('tabs.history')}
+        </button>
         <button
           type="button"
           className={`ml-auto ${tabClass(tab === 'settings')}`}

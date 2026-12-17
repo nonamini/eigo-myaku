@@ -132,5 +132,24 @@
     "accepted": "\"{{word}}\" is a valid alternative. Added as an unexpected find.",
     "rejected": "Not accepted as an alternative.",
     "ex": "EX"
+  },
+  "thesaurus": {
+    "placeholder": "Search by Japanese, mimetic word, base verb or particle",
+    "help": "Only words you have unlocked are searched. Hiragana and katakana are treated alike.",
+    "empty": "No matching words.",
+    "field": {
+      "lemma": "Word",
+      "ja": "Meaning",
+      "tag": "Tag",
+      "onomatopoeia": "Mimetic",
+      "nuance": "Nuance",
+      "baseVerb": "Base verb",
+      "particle": "Particle"
+    }
+  },
+  "history": {
+    "empty": "No history yet.",
+    "mine": "Yours",
+    "ai": "AI"
   }
 }

@@ -4,6 +4,8 @@ import BoardView from './features/board/BoardView';
 import FocusView from './features/focus/FocusView';
 import TrainingView from './features/training/TrainingView';
 import SettingsView from './features/settings/SettingsView';
+import ThesaurusView from './features/thesaurus/ThesaurusView';
+import HistoryView from './features/history/HistoryView';
 import { useAppStore } from './stores/appStore';
 
 export default function App() {
@@ -22,6 +24,8 @@ export default function App() {
       <main>
         {loaded && tab === 'training' && <TrainingView />}
         {loaded && tab === 'settings' && <SettingsView />}
+        {loaded && tab === 'thesaurus' && <ThesaurusView />}
+        {loaded && tab === 'history' && <HistoryView />}
         {loaded && tab === 'board' && (focusId ? <FocusView focusId={focusId} /> : <BoardView />)}
       </main>
     </div>
