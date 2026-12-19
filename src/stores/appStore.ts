@@ -18,6 +18,7 @@ import type { GraphEdge, GraphNode, PhrasalVerbNode, Sentence, WordNode } from '
 const repo = new Repository(db);
 
 export type Tab = 'training' | 'board' | 'thesaurus' | 'history' | 'settings';
+export type GuideTopic = 'training' | 'board' | 'focus' | 'thesaurus' | 'settings';
 export type SolveOutcome = 'correct' | 'sibling' | 'miss';
 type Slot = WordNode | PhrasalVerbNode;
 
@@ -29,11 +30,14 @@ interface AppState {
   sentences: Sentence[];
   tab: Tab;
   focusId: string | null;
+  guideTopic: GuideTopic | null;
   mergeNotice: { before: number; after: number } | null;
   load: () => Promise<void>;
   setTab: (tab: Tab) => void;
   focus: (id: string) => void;
   unfocus: () => void;
+  openGuide: (topic: GuideTopic) => void;
+  closeGuide: () => void;
   importStarter: () => Promise<void>;
   /** Unlock a locked slot. `input` is required for hint / nohint modes. */
   solve: (slotId: string, mode: SolveMode, input?: string) => Promise<SolveOutcome>;
@@ -61,6 +65,7 @@ export const useAppStore = create<AppState>((set, get) => ({
   sentences: [],
   tab: 'training',
   focusId: null,
+  guideTopic: null,
   mergeNotice: null,
 
   async load() {
@@ -70,9 +75,11 @@ export const useAppStore = create<AppState>((set, get) => ({
     set({ nodes, edges, sentences, stats: computeStats(nodes, edges), loaded: true });
   },
 
-  setTab: (tab) => set({ tab }),
-  focus: (id) => set({ focusId: id, tab: 'board' }),
+  setTab: (tab) => set({ tab, guideTopic: null }),
+  focus: (id) => set({ focusId: id, tab: 'board', guideTopic: null }),
   unfocus: () => set({ focusId: null }),
+  openGuide: (topic) => set({ guideTopic: topic }),
+  closeGuide: () => set({ guideTopic: null }),
 
   async importStarter() {
     await repo.importMissing(STARTER_PACK);

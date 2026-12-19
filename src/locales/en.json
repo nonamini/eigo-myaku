@@ -8,7 +8,8 @@
     "board": "Board",
     "thesaurus": "Thesaurus",
     "history": "History",
-    "settings": "Settings"
+    "settings": "Settings",
+    "help": "Help"
   },
   "status": {
     "unlocked": "Unlocked words",
@@ -151,5 +152,43 @@
     "empty": "No history yet.",
     "mine": "Yours",
     "ai": "AI"
+  },
+  "guide": {
+    "back": "Back",
+    "topics": {
+      "training": {
+        "title": "Training",
+        "body": "Enter English or Japanese text and try your own translation. EN→JA shows ruby glosses on known words; JA→EN shows a radar of your cards. Send to AI for translation, 2-axis feedback, and word extraction.",
+        "tip": "Your own translation is optional. You can also join two words into a phrasal verb on the import review screen."
+      },
+      "board": {
+        "title": "Board",
+        "body": "All unlocked words appear as cards with their link count and remaining ??? slots.",
+        "tip": "Load the starter pack from the empty board or settings to try sample verbs, phrasal verbs, and roots."
+      },
+      "focus": {
+        "title": "Focus Card",
+        "body": "Inspect a word at the center alongside its core concept, manner siblings, phrasal verbs/equivalents, and etymology. Digging a word for the first time asks AI to generate surrounding ??? slots.",
+        "tip": "Decode ??? with hints (Silver) or without hints (Gold). If your answer misses locally, you can ask AI to judge it as an EX slot."
+      },
+      "thesaurus": {
+        "title": "Thesaurus",
+        "body": "Reverse-search your unlocked words by Japanese meaning, mimetic words, tags, base verb, or particle.",
+        "tip": "Hiragana and katakana are treated alike. Leave the box empty to list all unlocked cards."
+      },
+      "settings": {
+        "title": "Settings & Backup",
+        "body": "Set your free Google AI Studio Gemini API key, export/import JSON backups, or load the starter pack.",
+        "tip": "Your API key and data stay in this browser only. Backups never include your API key."
+      }
+    }
+  },
+  "about": {
+    "title": "About",
+    "summary": "Eigo-myaku is a local-first vocabulary network app structured by core + manner, phrasal verbs, and etymology (MIT License).",
+    "privacy": "Your data and API key stay in this browser only and are never sent to any app server (except requests you send to the Gemini API).",
+    "landing": "Open introduction page",
+    "repo": "GitHub repository",
+    "credits": "Third-party libraries"
   }
 }

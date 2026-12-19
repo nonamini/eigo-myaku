@@ -1,0 +1,22 @@
+{
+  "name": "英語脈",
+  "nameEn": "Eigo-myaku",
+  "slug": "eigo-myaku",
+  "category": "英語学習・語彙ネットワーク",
+  "status": "本番公開中",
+  "summary": "自力の英訳・和訳トレーニングを入口に、コア＋様態・句動詞・語源の3軸で自分だけの語彙ネットワークを育てるローカル完結型アプリ。",
+  "techStack": "React 18, TypeScript, Vite, Tailwind CSS, Zustand, Dexie.js, compromise, Gemini API",
+  "scale": "中規模",
+  "features": [
+    "自力訳からのAI2軸判定（意味の通り・語彙解像度アップグレード提案）",
+    "取り込み確認ワンクッション＆分離型句動詞ワンタップ結合",
+    "オンデマンド深掘りによる3軸展開（様態・句動詞・語源）と???手入力解読",
+    "想定外の妥当な別解を並列追加するAI別解審判（EX枠）",
+    "既知語ルビ表示・手持ちカードレーダー（ゼロAPIローカルアシスト）",
+    "開拓済み単語の日本語・オノマトペ逆引きシソーラス＆JSONバックアップ"
+  ],
+  "repoUrl": "https://github.com/nonamini/eigo-myaku",
+  "liveUrl": "https://nonamini.github.io/eigo-myaku/",
+  "order": 10,
+  "published": false
+}

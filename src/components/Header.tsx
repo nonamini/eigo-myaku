@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import { X, Settings } from 'lucide-react';
-import { useAppStore } from '../stores/appStore';
+import { X, Settings, HelpCircle } from 'lucide-react';
+import { useAppStore, type GuideTopic } from '../stores/appStore';
 
 export default function Header() {
   const { t } = useTranslation();
@@ -9,7 +9,15 @@ export default function Header() {
   const dismiss = useAppStore((s) => s.dismissMerge);
   const tab = useAppStore((s) => s.tab);
   const setTab = useAppStore((s) => s.setTab);
+  const focusId = useAppStore((s) => s.focusId);
   const unfocus = useAppStore((s) => s.unfocus);
+  const openGuide = useAppStore((s) => s.openGuide);
+
+  const currentTopic = (): GuideTopic => {
+    if (tab === 'board' && focusId) return 'focus';
+    if (tab === 'training' || tab === 'board' || tab === 'thesaurus' || tab === 'settings') return tab;
+    return 'board';
+  };
 
   const tabClass = (active: boolean): string =>
     `px-3 py-2 text-sm ${active ? 'border-b-2 border-slate-800 font-semibold text-slate-800' : 'text-slate-500'}`;
@@ -58,7 +66,15 @@ export default function Header() {
         </button>
         <button
           type="button"
-          className={`ml-auto ${tabClass(tab === 'settings')}`}
+          className={`ml-auto ${tabClass(false)}`}
+          onClick={() => openGuide(currentTopic())}
+          aria-label={t('tabs.help')}
+        >
+          <HelpCircle size={16} />
+        </button>
+        <button
+          type="button"
+          className={tabClass(tab === 'settings')}
           onClick={() => setTab('settings')}
           aria-label={t('tabs.settings')}
         >
