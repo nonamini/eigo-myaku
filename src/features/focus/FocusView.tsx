@@ -1,9 +1,9 @@
 import { useTranslation } from 'react-i18next';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, Award, Compass, FlaskConical, GitBranch, Layers, Sparkles } from 'lucide-react';
 import { useAppStore } from '../../stores/appStore';
 import type { GraphEdge, GraphNode, Relation } from '../../types';
 import { nodeLabel, nodeSummary } from '../../components/nodeDisplay';
-import NeighborCard from './NeighborCard';
+import NeighborCard, { type AccentKind } from './NeighborCard';
 import DeepDiveButton from './DeepDiveButton';
 
 interface Neighbor {
@@ -18,6 +18,13 @@ const SECTION_OF: Partial<Record<Relation, Section>> = {
   PHRASAL_OF: 'phrasal',
   DERIVED_FROM: 'etymology',
   BELONGS_TO_CORE: 'members',
+};
+
+const SECTION_META: Record<Section, { badge: string; panel: string; icon: typeof GitBranch }> = {
+  manner: { badge: 'text-teal-800', panel: 'border-teal-200/80 bg-teal-50/40', icon: GitBranch },
+  phrasal: { badge: 'text-amber-800', panel: 'border-amber-200/80 bg-amber-50/40', icon: FlaskConical },
+  etymology: { badge: 'text-indigo-800', panel: 'border-indigo-200/80 bg-indigo-50/40', icon: Layers },
+  members: { badge: 'text-amber-900', panel: 'border-amber-200/80 bg-amber-50/40', icon: Compass },
 };
 
 export default function FocusView({ focusId }: { focusId: string }) {
@@ -50,75 +57,145 @@ export default function FocusView({ focusId }: { focusId: string }) {
   const sections: Section[] =
     center.type === 'concept' ? ['members'] : ['manner', 'phrasal', 'etymology'];
 
+  const centerRank = center.type === 'word' || center.type === 'phrasal_verb' ? center.rank : null;
+
   return (
     <section className="mx-auto max-w-3xl space-y-4 p-4">
-      <button type="button" onClick={unfocus} className="inline-flex items-center gap-1 text-sm text-slate-500 hover:text-slate-800">
-        <ArrowLeft size={14} />
+      <button
+        type="button"
+        onClick={unfocus}
+        className="inline-flex items-center gap-1 rounded-full border border-[#ddd5c7] bg-[#fffdf8] px-3 py-1 text-xs font-medium text-slate-600 shadow-sm transition hover:border-[#1b2a41] hover:text-[#1b2a41]"
+      >
+        <ArrowLeft size={13} />
         {t('focus.back')}
       </button>
 
       <div>
-        <h3 className="mb-1 text-xs font-semibold text-slate-500">{t('focus.core')}</h3>
+        <h3 className="mb-1.5 flex items-center gap-1 text-xs font-semibold text-slate-500">
+          <Compass size={13} />
+          {t('focus.core')}
+        </h3>
         {cores.length === 0 ? (
           <p className="text-xs text-slate-400">{t('focus.none')}</p>
         ) : (
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-3">
             {cores.map(({ node }) => {
               const f = family(node.id);
+              const pct = f.total > 0 ? Math.round((f.done / f.total) * 100) : 0;
               return (
-                <NeighborCardWrapper key={node.id} node={node} caption={t('focus.family', f)} />
+                <div key={node.id} className="min-w-44 flex-1">
+                  <NeighborCard node={node} accent="core" />
+                  <div className="mt-1.5 flex items-center gap-2 px-1">
+                    <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#e5dfd3]">
+                      <div className="h-full rounded-full bg-[#0d9488] transition-all" style={{ width: `${pct}%` }} />
+                    </div>
+                    <span className="text-[11px] font-medium text-slate-500">{t('focus.family', f)}</span>
+                  </div>
+                </div>
               );
             })}
           </div>
         )}
       </div>
 
-      <article className="rounded-xl border-2 border-slate-800 bg-white p-4 shadow">
-        <div className="text-xs text-slate-500">{t(`focus.type.${center.type}`)}</div>
-        <h2 className="text-2xl font-bold text-slate-800">{nodeLabel(center)}</h2>
-        <p className="text-slate-600">{nodeSummary(center)}</p>
-        {center.type === 'word' && (
-          <>
-            <p className="mt-2 text-sm text-slate-600">{center.nuanceNote}</p>
-            {center.onomatopoeia.length > 0 && (
-              <p className="mt-1 text-sm text-slate-500">{center.onomatopoeia.join(' / ')}</p>
-            )}
-          </>
-        )}
-        {center.type === 'phrasal_verb' && (
-          <p className="mt-2 text-sm text-slate-600">
-            {center.particleCoreJa ? t('focus.particle', { particle: center.particle, core: center.particleCoreJa }) : t('focus.particleOnly', { particle: center.particle })}
-          </p>
-        )}
-        {center.type === 'word' && !center.isDeepDived && <DeepDiveButton id={center.id} />}
+      {cores.length > 0 && (
+        <div className="flex justify-center" aria-hidden="true">
+          <svg width="24" height="22" viewBox="0 0 24 22" fill="none">
+            <line x1="12" y1="0" x2="12" y2="18" stroke="#94a3b8" strokeWidth="2" strokeDasharray="3 3" />
+            <circle cx="12" cy="19" r="3" fill="#0d9488" />
+          </svg>
+        </div>
+      )}
+
+      <article className="overflow-hidden rounded-2xl border-2 border-[#1b2a41] bg-[#fffdf8] shadow-md">
+        <div className="h-1.5 w-full bg-gradient-to-r from-[#1b2a41] via-[#0d9488] to-[#d97706]" />
+        <div className="p-5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="rounded-full bg-[#1b2a41]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#1b2a41]">
+              {t(`focus.type.${center.type}`)}
+            </span>
+            <div className="flex items-center gap-1.5">
+              {center.type === 'word' && center.isExSlot && (
+                <span className="inline-flex items-center gap-0.5 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-800">
+                  <Sparkles size={11} />
+                  {t('judge.ex')}
+                </span>
+              )}
+              {centerRank && centerRank !== 'normal' && (
+                <span
+                  className={`inline-flex items-center gap-0.5 rounded-full px-2 py-0.5 text-xs font-semibold ${
+                    centerRank === 'gold' ? 'bg-amber-100 text-amber-800' : 'bg-slate-200 text-slate-700'
+                  }`}
+                >
+                  <Award size={11} />
+                  {t(`rank.${centerRank}`)}
+                </span>
+              )}
+            </div>
+          </div>
+
+          <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#1b2a41]">{nodeLabel(center)}</h2>
+          <p className="mt-0.5 text-base font-medium text-slate-600">{nodeSummary(center)}</p>
+
+          {center.type === 'word' && (
+            <>
+              {center.nuanceNote && <p className="mt-3 text-sm leading-relaxed text-slate-700">{center.nuanceNote}</p>}
+              {center.onomatopoeia.length > 0 && (
+                <div className="mt-2.5 flex flex-wrap gap-1.5">
+                  {center.onomatopoeia.map((o) => (
+                    <span key={o} className="rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-xs font-medium text-amber-900">
+                      {o}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </>
+          )}
+          {center.type === 'phrasal_verb' && (
+            <p className="mt-3 text-sm font-medium text-amber-900">
+              {center.particleCoreJa
+                ? t('focus.particle', { particle: center.particle, core: center.particleCoreJa })
+                : t('focus.particleOnly', { particle: center.particle })}
+            </p>
+          )}
+          {center.type === 'word' && !center.isDeepDived && <DeepDiveButton id={center.id} />}
+        </div>
       </article>
 
-      {sections.map((s) => {
-        const list = bySection(s);
-        return (
-          <div key={s}>
-            <h3 className="mb-1 text-xs font-semibold text-slate-500">{t(`focus.${s}`)}</h3>
-            {list.length === 0 ? (
-              <p className="text-xs text-slate-400">{t('focus.none')}</p>
-            ) : (
-              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                {list.map(({ node, edge }) => (
-                  <NeighborCard key={node.id} node={node} edge={edge} />
-                ))}
-              </div>
-            )}
-          </div>
-        );
-      })}
-    </section>
-  );
-}
+      <div className="flex justify-center" aria-hidden="true">
+        <svg width="240" height="22" viewBox="0 0 240 22" fill="none">
+          <path d="M120 0V11M120 11H28V22M120 11V22M120 11H212V22" stroke="#cbd5e1" strokeWidth="2" />
+          <circle cx="28" cy="20" r="2.5" fill="#0d9488" />
+          <circle cx="120" cy="20" r="2.5" fill="#d97706" />
+          <circle cx="212" cy="20" r="2.5" fill="#4f46e5" />
+        </svg>
+      </div>
 
-function NeighborCardWrapper({ node, caption }: { node: GraphNode; caption: string }) {
-  return (
-    <div className="min-w-32">
-      <NeighborCard node={node} />
-      <div className="mt-1 text-xs text-slate-500">{caption}</div>
-    </div>
+      <div className="space-y-4">
+        {sections.map((s) => {
+          const list = bySection(s);
+          const meta = SECTION_META[s];
+          const Icon = meta.icon;
+          const accent: AccentKind = s;
+          return (
+            <div key={s} className={`rounded-2xl border p-3.5 ${meta.panel}`}>
+              <h3 className={`mb-2.5 flex items-center gap-1.5 text-xs font-bold ${meta.badge}`}>
+                <Icon size={14} />
+                {t(`focus.${s}`)}
+              </h3>
+              {list.length === 0 ? (
+                <p className="text-xs text-slate-400">{t('focus.none')}</p>
+              ) : (
+                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                  {list.map(({ node, edge }) => (
+                    <NeighborCard key={node.id} node={node} edge={edge} accent={accent} />
+                  ))}
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </section>
   );
 }
