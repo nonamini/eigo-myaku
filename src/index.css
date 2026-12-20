@@ -1,3 +1,24 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+.atlas-bg {
+  background-color: #f7f4ec;
+  background-image: radial-gradient(#d8d0c0 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+@keyframes fadeSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-notice {
+  animation: fadeSlideDown 220ms ease-out;
+}

@@ -31,7 +31,7 @@ export default function DeepDiveButton({ id }: { id: string }) {
         type="button"
         disabled={busy}
         onClick={() => void run()}
-        className="inline-flex items-center gap-1 rounded bg-amber-500 px-3 py-1 text-sm text-white disabled:opacity-40"
+        className="inline-flex items-center gap-1.5 rounded-lg bg-amber-600 px-3.5 py-1.5 text-sm font-medium text-white shadow-sm transition hover:bg-amber-700 disabled:opacity-40"
       >
         <Pickaxe size={14} />
         {busy ? t('focus.digging') : t('focus.dig')}

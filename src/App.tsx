@@ -21,7 +21,7 @@ export default function App() {
   }, [load]);
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen atlas-bg text-[#1b2a41]">
       <Header />
       <main>
         {loaded && guideTopic && <GuideView topic={guideTopic} />}
