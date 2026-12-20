@@ -1,0 +1,17 @@
+{
+  "name": "英語脈 (Eigo-myaku)",
+  "short_name": "英語脈",
+  "description": "自力の英訳・和訳から、コア＋様態・句動詞・語源の3軸で自分だけの語彙ネットワークを育てる学習アプリ",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

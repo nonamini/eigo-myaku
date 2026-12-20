@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { settingsStorage } from '../../storage/settings';
 import { DEFAULT_MODEL } from '../../ai/gemini';
 import BackupSection from './BackupSection';
+import AboutSection from './AboutSection';
 
 export default function SettingsView() {
   const { t } = useTranslation();
@@ -55,6 +56,7 @@ export default function SettingsView() {
         </div>
       </form>
       <BackupSection />
+      <AboutSection />
     </section>
   );
 }

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f172a" />
+    <meta name="description" content="英語脈（Eigo-myaku）は、自力の英訳・和訳から3つの軸で単語をつなげて育てる、完全無料の語彙ネットワーク学習アプリです。" />
+    <link rel="icon" type="image/svg+xml" href="../icon.svg" />
+    <title>英語脈 (Eigo-myaku) — 自分だけの言葉の鉱脈を育てよう</title>
+    <style>
+      :root { color-scheme: light; }
+      body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f8fafc; color: #1e293b; line-height: 1.7; }
+      header { background: #0f172a; color: #f8fafc; padding: 3rem 1.25rem; text-align: center; }
+      header h1 { margin: 0; font-size: 2rem; }
+      header p { margin: 0.75rem auto 1.5rem; max-width: 36rem; color: #cbd5e1; }
+      .cta { display: inline-block; background: #38bdf8; color: #0f172a; font-weight: 700; text-decoration: none; padding: 0.75rem 1.5rem; border-radius: 0.5rem; }
+      .cta:hover { background: #7dd3fc; }
+      main { max-width: 48rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      h2 { font-size: 1.25rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.35rem; margin-top: 2.25rem; }
+      .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); margin-top: 1rem; }
+      .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 0.75rem; padding: 1rem 1.25rem; }
+      .card h3 { margin: 0 0 0.4rem; font-size: 1rem; color: #0f172a; }
+      .card p { margin: 0; font-size: 0.92rem; color: #475569; }
+      details { background: #fff; border: 1px solid #e2e8f0; border-radius: 0.5rem; padding: 0.75rem 1rem; margin-top: 0.75rem; }
+      summary { font-weight: 600; cursor: pointer; }
+      footer { text-align: center; padding: 1.5rem; font-size: 0.85rem; color: #64748b; border-top: 1px solid #e2e8f0; }
+      footer a { color: #334155; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>英語脈 (Eigo-myaku)</h1>
+      <p>1対1の丸暗記ではなく、「基本コア＋様態」「句動詞」「語源」の3つの軸で英単語をつなげ、自分だけの言葉の鉱脈を育てる学習アプリ。</p>
+      <a class="cta" href="../">アプリを開く</a>
+    </header>
+    <main>
+      <section>
+        <h2>3つの体験</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>1. 表現のギャップから開拓</h3>
+            <p>まずは自力で英訳・和訳に挑戦。AI訳との解像度の違い（例: look angrily と glare）に気づいた瞬間から、新しい単語を自分の語脈へ取り込めます。</p>
+          </div>
+          <div class="card">
+            <h3>2. 点から大陸への合流</h3>
+            <p>最初は孤立していた単語たちが、深掘りや語源・句動詞のつながりを通じて1つの大きな大陸へ合流していく開拓感を楽しめます。</p>
+          </div>
+          <div class="card">
+            <h3>3. 「???」枠と EX 枠</h3>
+            <p>気になった単語を掘ると周囲に未発見スロット（???）が出現。手入力で当てにいく楽しさと、想定外の別解を見つけたときの EX 枠で表現力が広がります。</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>安心して使える設計</h2>
+        <ul>
+          <li><strong>登録・ログイン不要</strong>：開いたその場ですぐに始められます。</li>
+          <li><strong>データは自分の端末に保存</strong>：学習した単語や履歴はすべてお使いのブラウザ内に保存され、JSON ファイルでいつでも書き出し・復元できます。</li>
+          <li><strong>AI 機能は任意</strong>：Google AI Studio の無料枠 API キーを設定すると、AI 訳・2軸判定・深掘り・別解審判が使えます。キーなしでも、スターターパックやローカル学習アシストで体験できます。</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>よくある質問</h2>
+        <details>
+          <summary>利用料金はかかりますか？</summary>
+          <p>アプリ自体は完全無料です。AI 機能を使う場合も、Google AI Studio の無料枠キーを利用すれば課金リスクなく試せます（設定したキーはお使いのブラウザ内にのみ保存されます）。</p>
+        </details>
+        <details>
+          <summary>スマホでも使えますか？</summary>
+          <p>はい。スマートフォン・PC どちらの画面にも合わせたカード型 UI です。ブラウザの「ホーム画面に追加」からアプリのように起動することもできます。</p>
+        </details>
+        <details>
+          <summary>他の端末にデータを移せますか？</summary>
+          <p>設定画面の「書き出す」から JSON ファイルを保存し、別の端末の「読み込む」から取り込めます（API キーはバックアップに含まれません）。</p>
+        </details>
+      </section>
+    </main>
+    <footer>
+      <a href="../">アプリへ戻る</a> ・ <a href="https://github.com/nonamini/eigo-myaku" target="_blank" rel="noopener noreferrer">GitHub</a> ・ MIT License
+    </footer>
+  </body>
+</html>
