@@ -209,5 +209,18 @@
   },
   "speech": {
     "play": "Pronounce \"{{text}}\""
+  },
+  "quickSearch": {
+    "open": "Quick search (Ctrl/Cmd + K)",
+    "placeholder": "Search words, Japanese, mimetics, particles...",
+    "empty": "No matching unlocked words.",
+    "hint": "Enter to open first / Esc to close / Ctrl+K anywhere"
+  },
+  "recordCard": {
+    "download": "Save record card (PNG)",
+    "subtitle": "Frontier Record Card",
+    "gold": "Gold rank",
+    "silver": "Silver rank",
+    "ex": "EX finds"
   }
 }

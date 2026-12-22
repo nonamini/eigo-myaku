@@ -1,5 +1,6 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import Header from './components/Header';
+import QuickSearchModal from './components/QuickSearchModal';
 import BoardView from './features/board/BoardView';
 import FocusView from './features/focus/FocusView';
 import TrainingView from './features/training/TrainingView';
@@ -15,14 +16,29 @@ export default function App() {
   const focusId = useAppStore((s) => s.focusId);
   const tab = useAppStore((s) => s.tab);
   const guideTopic = useAppStore((s) => s.guideTopic);
+  const [quickSearchOpen, setQuickSearchOpen] = useState(false);
 
   useEffect(() => {
     void load();
   }, [load]);
 
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setQuickSearchOpen((v) => !v);
+      } else if (e.key === 'Escape') {
+        setQuickSearchOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
   return (
     <div className="min-h-screen atlas-bg text-[#1b2a41]">
-      <Header />
+      <Header onOpenSearch={() => setQuickSearchOpen(true)} />
+      {quickSearchOpen && <QuickSearchModal onClose={() => setQuickSearchOpen(false)} />}
       <main>
         {loaded && guideTopic && <GuideView topic={guideTopic} />}
         {loaded && !guideTopic && tab === 'training' && <TrainingView />}

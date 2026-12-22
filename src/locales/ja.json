@@ -209,5 +209,18 @@
   },
   "speech": {
     "play": "「{{text}}」を発音する"
+  },
+  "quickSearch": {
+    "open": "クイック検索 (Ctrl/Cmd + K)",
+    "placeholder": "単語・日本語・オノマトペ・触媒で検索...",
+    "empty": "一致する開拓済み単語がありません。",
+    "hint": "Enter で先頭を開く / Esc で閉じる / Ctrl+K でいつでも開けます"
+  },
+  "recordCard": {
+    "download": "開拓カードを画像保存",
+    "subtitle": "開拓レコードカード",
+    "gold": "金ランク",
+    "silver": "銀ランク",
+    "ex": "EX発見"
   }
 }
