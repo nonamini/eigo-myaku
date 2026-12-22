@@ -42,7 +42,13 @@
     "members": "このコアの語",
     "particleOnly": "触媒: {{particle}}",
     "dig": "掘る",
-    "digging": "掘っています..."
+    "digging": "掘っています...",
+    "memo": "自分メモ",
+    "memoPlaceholder": "使い分けや覚え方のメモを残せます",
+    "memoSave": "メモを保存",
+    "memoSaved": "保存しました",
+    "sentences": "登場した例文",
+    "senses": "別の語義"
   },
   "solve": {
     "unknown": "???",
@@ -193,5 +199,8 @@
     "landing": "アプリ紹介ページを開く",
     "repo": "GitHub リポジトリ",
     "credits": "使用ライブラリ"
+  },
+  "speech": {
+    "play": "「{{text}}」を発音する"
   }
 }

@@ -1,8 +1,11 @@
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeft, Award, Compass, FlaskConical, GitBranch, Layers, Sparkles } from 'lucide-react';
+import { ArrowLeft, Award, BookOpen, Compass, FlaskConical, GitBranch, Layers, Sparkles } from 'lucide-react';
 import { useAppStore } from '../../stores/appStore';
-import type { GraphEdge, GraphNode, Relation } from '../../types';
+import type { GraphEdge, GraphNode, Relation, WordNode } from '../../types';
 import { nodeLabel, nodeSummary } from '../../components/nodeDisplay';
+import SpeakButton from '../../components/SpeakButton';
+import { normalizeLemma } from '../../domain/identity';
 import NeighborCard, { type AccentKind } from './NeighborCard';
 import DeepDiveButton from './DeepDiveButton';
 
@@ -31,10 +34,42 @@ export default function FocusView({ focusId }: { focusId: string }) {
   const { t } = useTranslation();
   const nodes = useAppStore((s) => s.nodes);
   const edges = useAppStore((s) => s.edges);
+  const sentences = useAppStore((s) => s.sentences);
+  const focus = useAppStore((s) => s.focus);
   const unfocus = useAppStore((s) => s.unfocus);
+  const updateMemo = useAppStore((s) => s.updateMemo);
 
   const center = nodes.find((n) => n.id === focusId);
+  const [memo, setMemo] = useState(center?.type === 'word' ? (center.memo ?? '') : '');
+  const [memoSaved, setMemoSaved] = useState(false);
+
+  useEffect(() => {
+    setMemo(center?.type === 'word' ? (center.memo ?? '') : '');
+    setMemoSaved(false);
+  }, [focusId, center]);
+
   if (!center) return null;
+
+  const sameLemmaSenses: WordNode[] =
+    center.type === 'word'
+      ? nodes
+          .filter(
+            (n): n is WordNode =>
+              n.type === 'word' &&
+              n.status === 'unlocked' &&
+              normalizeLemma(n.lemma) === normalizeLemma(center.lemma),
+          )
+          .sort((a, b) => a.pos.localeCompare(b.pos) || a.senseIndex - b.senseIndex)
+      : [];
+
+  const appearedSentences =
+    center.type === 'word' ? sentences.filter((s) => center.sentenceIds.includes(s.id)) : [];
+
+  const saveMemo = async () => {
+    if (center.type !== 'word') return;
+    await updateMemo(center.id, memo);
+    setMemoSaved(true);
+  };
 
   const neighbors: Neighbor[] = [];
   for (const edge of edges) {
@@ -134,8 +169,31 @@ export default function FocusView({ focusId }: { focusId: string }) {
             </div>
           </div>
 
-          <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#1b2a41]">{nodeLabel(center)}</h2>
+          <div className="mt-2 flex items-center gap-2.5">
+            <h2 className="text-3xl font-bold tracking-tight text-[#1b2a41]">{nodeLabel(center)}</h2>
+            {(center.type === 'word' || center.type === 'phrasal_verb') && <SpeakButton text={center.lemma} />}
+          </div>
           <p className="mt-0.5 text-base font-medium text-slate-600">{nodeSummary(center)}</p>
+
+          {sameLemmaSenses.length > 1 && (
+            <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+              <span className="text-[11px] font-semibold text-slate-500">{t('focus.senses')}:</span>
+              {sameLemmaSenses.map((s) => (
+                <button
+                  key={s.id}
+                  type="button"
+                  onClick={() => focus(s.id)}
+                  className={`rounded-full px-2.5 py-0.5 text-xs font-medium transition ${
+                    s.id === center.id
+                      ? 'bg-[#1b2a41] text-white'
+                      : 'border border-[#ddd5c7] bg-white text-slate-600 hover:border-[#0d9488]'
+                  }`}
+                >
+                  {s.pos} #{s.senseIndex}
+                </button>
+              ))}
+            </div>
+          )}
 
           {center.type === 'word' && (
             <>
@@ -159,6 +217,59 @@ export default function FocusView({ focusId }: { focusId: string }) {
             </p>
           )}
           {center.type === 'word' && !center.isDeepDived && <DeepDiveButton id={center.id} />}
+
+          {center.type === 'word' && (
+            <div className="mt-4 space-y-3 border-t border-[#e5dfd3] pt-3">
+              <div>
+                <label className="block text-xs font-semibold text-slate-500">
+                  {t('focus.memo')}
+                  <textarea
+                    value={memo}
+                    onChange={(e) => {
+                      setMemo(e.target.value);
+                      setMemoSaved(false);
+                    }}
+                    placeholder={t('focus.memoPlaceholder')}
+                    rows={2}
+                    className="mt-1 w-full rounded-lg border border-[#ddd5c7] bg-white px-2.5 py-1.5 text-sm font-normal text-[#1b2a41] focus:border-[#0d9488] focus:outline-none"
+                  />
+                </label>
+                <div className="mt-1.5 flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => void saveMemo()}
+                    className="rounded-md bg-[#1b2a41] px-2.5 py-1 text-xs font-medium text-white hover:bg-[#2a3f5f]"
+                  >
+                    {t('focus.memoSave')}
+                  </button>
+                  {memoSaved && <span className="text-xs text-emerald-700">{t('focus.memoSaved')}</span>}
+                </div>
+              </div>
+
+              {appearedSentences.length > 0 && (
+                <div>
+                  <h3 className="mb-1.5 flex items-center gap-1 text-xs font-semibold text-slate-500">
+                    <BookOpen size={12} />
+                    {t('focus.sentences')}
+                  </h3>
+                  <ul className="space-y-1.5">
+                    {appearedSentences.map((s) => {
+                      const enText = s.direction === 'en_to_ja' ? s.original : s.aiTranslation;
+                      return (
+                        <li key={s.id} className="flex items-start justify-between gap-2 rounded-lg bg-[#f7f4ec] px-2.5 py-1.5 text-xs">
+                          <div>
+                            <p className="font-medium text-[#1b2a41]">{s.original}</p>
+                            <p className="text-slate-500">{s.aiTranslation}</p>
+                          </div>
+                          <SpeakButton text={enText} />
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              )}
+            </div>
+          )}
         </div>
       </article>
 

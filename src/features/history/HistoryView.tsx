@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { useAppStore } from '../../stores/appStore';
+import SpeakButton from '../../components/SpeakButton';
 
 export default function HistoryView() {
   const { t } = useTranslation();
@@ -19,7 +20,10 @@ export default function HistoryView() {
             <span>{t(`training.direction.${s.direction}`)}</span>
             <time dateTime={new Date(s.createdAt).toISOString()}>{new Date(s.createdAt).toLocaleString()}</time>
           </div>
-          <p className="text-slate-800">{s.original}</p>
+          <div className="flex items-start justify-between gap-2">
+            <p className="text-slate-800">{s.original}</p>
+            <SpeakButton text={s.direction === 'en_to_ja' ? s.original : s.aiTranslation} />
+          </div>
           {s.userTranslation && (
             <p className="text-sm text-slate-600">
               <span className="text-xs text-slate-400">{t('history.mine')}: </span>
