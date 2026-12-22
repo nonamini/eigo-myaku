@@ -22,7 +22,14 @@
     "importStarter": "スターターパックを読み込む",
     "unexplored": "未開拓",
     "connections": "接続 {{count}}",
-    "locked": "未解読 {{count}}"
+    "locked": "未解読 {{count}}",
+    "viewList": "一覧表示",
+    "viewContinents": "大陸ごと",
+    "continentTitle": "大陸 #{{index}}（{{count}}語）",
+    "islandTitle": "孤島 #{{index}}",
+    "missingLinkTitle": "あと1手で合流（ミッシングリンク）",
+    "missingLinkLocked": "{{a}} と {{b}} の間の ??? を解くと合流します",
+    "missingLinkCore": "{{a}} と {{b}} は同じコア「{{core}}」です（掘って合流）"
   },
   "focus": {
     "back": "一覧へ戻る",
