@@ -70,7 +70,10 @@
     "save": "Save",
     "model": "Model name",
     "apiKeyNote": "The key is stored only in this browser and is never included in backups. A free Google AI Studio key works.",
-    "title": "Settings"
+    "title": "Settings",
+    "language": "Display language",
+    "langJa": "日本語",
+    "langEn": "English"
   },
   "training": {
     "submit": "Send to AI",

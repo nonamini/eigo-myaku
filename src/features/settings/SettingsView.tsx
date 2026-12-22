@@ -6,10 +6,17 @@ import BackupSection from './BackupSection';
 import AboutSection from './AboutSection';
 
 export default function SettingsView() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [key, setKey] = useState(settingsStorage.getApiKey());
   const [model, setModel] = useState(settingsStorage.getModel());
+  const [locale, setLocale] = useState<'ja' | 'en'>(settingsStorage.getLocale());
   const [saved, setSaved] = useState(false);
+
+  const changeLocale = (next: 'ja' | 'en') => {
+    setLocale(next);
+    settingsStorage.setLocale(next);
+    void i18n.changeLanguage(next);
+  };
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
@@ -55,6 +62,23 @@ export default function SettingsView() {
           {saved && <span className="text-sm text-emerald-700">{t('settings.saved')}</span>}
         </div>
       </form>
+      <div className="flex items-center justify-between rounded-lg border border-slate-200 bg-white p-4">
+        <span className="text-sm font-medium text-slate-700">{t('settings.language')}</span>
+        <div className="flex gap-1.5">
+          {(['ja', 'en'] as const).map((lang) => (
+            <button
+              key={lang}
+              type="button"
+              onClick={() => changeLocale(lang)}
+              className={`rounded px-3 py-1 text-xs font-medium ${
+                locale === lang ? 'bg-[#1b2a41] text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+              }`}
+            >
+              {t(lang === 'ja' ? 'settings.langJa' : 'settings.langEn')}
+            </button>
+          ))}
+        </div>
+      </div>
       <BackupSection />
       <AboutSection />
     </section>

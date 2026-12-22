@@ -70,7 +70,10 @@
     "save": "保存",
     "model": "モデル名",
     "apiKeyNote": "キーはこのブラウザ内にのみ保存され、バックアップにも含まれません。Google AI Studio の無料枠キーを利用できます。",
-    "title": "設定"
+    "title": "設定",
+    "language": "表示言語",
+    "langJa": "日本語",
+    "langEn": "English"
   },
   "training": {
     "submit": "AIに送る",
