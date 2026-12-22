@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { buildWordId } from './identity';
-import { computeStats, connectionCount, detectMerge } from './graph';
+import { computeContinents, computeStats, connectionCount, detectMerge, findMissingLinks } from './graph';
 import { buildHintMask, judgeAnswer, mergeRank } from './solve';
 import type { GraphEdge, GraphNode, MorphemeNode, WordNode } from '../types';
 
@@ -61,6 +61,31 @@ describe('graph stats', () => {
   });
   it('connectionCount excludes concepts', () => {
     expect(connectionCount(a.id, [e(a, b)], [a, b])).toBe(1);
+  });
+  it('computeContinents sorts by size descending', () => {
+    const cons = computeContinents([a, b, c], [e(a, b)]);
+    expect(cons.map((x) => x.size)).toEqual([2, 1]);
+  });
+  it('findMissingLinks detects locked bridge and shared core', () => {
+    const locked = w('spectate', 'locked');
+    const nodes: GraphNode[] = [a, c, locked, morph];
+    const edges: GraphEdge[] = [
+      e(a, locked),
+      e(locked, morph),
+      e(c, morph),
+    ];
+    const hints = findMissingLinks(nodes, edges);
+    expect(hints).toHaveLength(1);
+    expect(hints[0]?.kind).toBe('locked_bridge');
+
+    const core = { id: 'concept_visual_perception', type: 'concept' as const, labelJa: '見る', isFixedCore: true as const };
+    const coreHints = findMissingLinks([a, b, core], [
+      { id: 'c1', source: a.id, target: core.id, relation: 'BELONGS_TO_CORE' },
+      { id: 'c2', source: b.id, target: core.id, relation: 'BELONGS_TO_CORE' },
+    ]);
+    expect(coreHints).toHaveLength(1);
+    expect(coreHints[0]?.kind).toBe('shared_core');
+    expect(coreHints[0]?.targetLabel).toBe('見る');
   });
 });
 

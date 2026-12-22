@@ -22,7 +22,14 @@
     "importStarter": "Load starter pack",
     "unexplored": "Unexplored",
     "connections": "Links {{count}}",
-    "locked": "Hidden {{count}}"
+    "locked": "Hidden {{count}}",
+    "viewList": "All cards",
+    "viewContinents": "By continent",
+    "continentTitle": "Continent #{{index}} ({{count}} words)",
+    "islandTitle": "Island #{{index}}",
+    "missingLinkTitle": "One step to merge (Missing links)",
+    "missingLinkLocked": "Decode ??? between {{a}} and {{b}} to merge",
+    "missingLinkCore": "{{a}} and {{b}} share core \"{{core}}\" (dig to connect)"
   },
   "focus": {
     "back": "Back to list",

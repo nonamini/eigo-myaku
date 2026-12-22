@@ -1,7 +1,11 @@
+import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Award, Compass, Link2, Lock, Sparkles } from 'lucide-react';
+import { Award, Compass, LayoutGrid, Link2, Lock, MapPin, Mountain, Sparkles } from 'lucide-react';
 import { useAppStore } from '../../stores/appStore';
-import { connectionCount } from '../../domain/graph';
+import { computeContinents, connectionCount, findMissingLinks } from '../../domain/graph';
+import type { PhrasalVerbNode, WordNode } from '../../types';
+
+type ViewMode = 'continents' | 'list';
 
 export default function BoardView() {
   const { t } = useTranslation();
@@ -9,10 +13,15 @@ export default function BoardView() {
   const edges = useAppStore((s) => s.edges);
   const focus = useAppStore((s) => s.focus);
   const importStarter = useAppStore((s) => s.importStarter);
+  const [viewMode, setViewMode] = useState<ViewMode>('continents');
 
-  const cards = nodes.filter(
-    (n) => (n.type === 'word' || n.type === 'phrasal_verb') && n.status === 'unlocked',
+  const cards = useMemo(
+    () => nodes.filter((n): n is WordNode | PhrasalVerbNode => (n.type === 'word' || n.type === 'phrasal_verb') && n.status === 'unlocked'),
+    [nodes],
   );
+  const continents = useMemo(() => computeContinents(nodes, edges), [nodes, edges]);
+  const missingLinks = useMemo(() => findMissingLinks(nodes, edges), [nodes, edges]);
+
   const lockedCount = (id: string): number => {
     const ids = new Set<string>();
     for (const e of edges) {
@@ -42,62 +51,136 @@ export default function BoardView() {
     );
   }
 
+  const renderCard = (n: WordNode | PhrasalVerbNode) => {
+    const links = connectionCount(n.id, edges, nodes);
+    const hidden = lockedCount(n.id);
+    return (
+      <li key={n.id}>
+        <button
+          type="button"
+          onClick={() => focus(n.id)}
+          className="w-full rounded-xl border border-[#ddd5c7] bg-[#fffdf8] p-3.5 text-left shadow-sm transition duration-150 hover:-translate-y-0.5 hover:border-[#0d9488] hover:shadow-md"
+        >
+          <div className="flex items-start justify-between gap-1">
+            <span className="font-semibold text-[#1b2a41]">{n.lemma}</span>
+            <span className="flex items-center gap-1">
+              {n.type === 'word' && n.isExSlot && (
+                <span className="inline-flex items-center gap-0.5 rounded-full bg-amber-100 px-1.5 py-0.5 text-[10px] font-semibold text-amber-800">
+                  <Sparkles size={9} />
+                  {t('judge.ex')}
+                </span>
+              )}
+              {n.rank !== 'normal' && (
+                <span
+                  className={`inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[10px] font-semibold ${
+                    n.rank === 'gold' ? 'bg-amber-100 text-amber-800' : 'bg-slate-200 text-slate-700'
+                  }`}
+                >
+                  <Award size={9} />
+                  {t(`rank.${n.rank}`)}
+                </span>
+              )}
+            </span>
+          </div>
+          <div className="mt-0.5 text-sm text-slate-600">{n.jaSummary}</div>
+          <div className="mt-2.5 flex flex-wrap items-center gap-1.5 text-[11px] text-slate-500">
+            <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5">
+              <Link2 size={11} className="text-[#0d9488]" />
+              {t('board.connections', { count: links })}
+            </span>
+            {!n.isDeepDived && (
+              <span className="rounded-full bg-amber-100 px-2 py-0.5 font-medium text-amber-800">
+                {t('board.unexplored')}
+              </span>
+            )}
+            {hidden > 0 && (
+              <span className="inline-flex items-center gap-0.5 rounded-full bg-[#f1ece1] px-2 py-0.5 text-[#475569]">
+                <Lock size={10} />
+                {t('board.locked', { count: hidden })}
+              </span>
+            )}
+          </div>
+        </button>
+      </li>
+    );
+  };
+
   return (
-    <ul className="mx-auto grid max-w-3xl grid-cols-2 gap-3 p-4 sm:grid-cols-3">
-      {cards.map((n) => {
-        if (n.type !== 'word' && n.type !== 'phrasal_verb') return null;
-        const links = connectionCount(n.id, edges, nodes);
-        const hidden = lockedCount(n.id);
-        return (
-          <li key={n.id}>
-            <button
-              type="button"
-              onClick={() => focus(n.id)}
-              className="w-full rounded-xl border border-[#ddd5c7] bg-[#fffdf8] p-3.5 text-left shadow-sm transition duration-150 hover:-translate-y-0.5 hover:border-[#0d9488] hover:shadow-md"
-            >
-              <div className="flex items-start justify-between gap-1">
-                <span className="font-semibold text-[#1b2a41]">{n.lemma}</span>
-                <span className="flex items-center gap-1">
-                  {n.type === 'word' && n.isExSlot && (
-                    <span className="inline-flex items-center gap-0.5 rounded-full bg-amber-100 px-1.5 py-0.5 text-[10px] font-semibold text-amber-800">
-                      <Sparkles size={9} />
-                      {t('judge.ex')}
-                    </span>
-                  )}
-                  {n.rank !== 'normal' && (
-                    <span
-                      className={`inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[10px] font-semibold ${
-                        n.rank === 'gold' ? 'bg-amber-100 text-amber-800' : 'bg-slate-200 text-slate-700'
-                      }`}
-                    >
-                      <Award size={9} />
-                      {t(`rank.${n.rank}`)}
-                    </span>
-                  )}
-                </span>
+    <section className="mx-auto max-w-3xl space-y-4 p-4">
+      <div className="flex flex-wrap items-center justify-end gap-1.5">
+        <button
+          type="button"
+          onClick={() => setViewMode('continents')}
+          className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium transition ${
+            viewMode === 'continents'
+              ? 'bg-[#1b2a41] text-white'
+              : 'border border-[#ddd5c7] bg-[#fffdf8] text-slate-600 hover:border-[#0d9488]'
+          }`}
+        >
+          <Mountain size={12} />
+          {t('board.viewContinents')}
+        </button>
+        <button
+          type="button"
+          onClick={() => setViewMode('list')}
+          className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium transition ${
+            viewMode === 'list'
+              ? 'bg-[#1b2a41] text-white'
+              : 'border border-[#ddd5c7] bg-[#fffdf8] text-slate-600 hover:border-[#0d9488]'
+          }`}
+        >
+          <LayoutGrid size={12} />
+          {t('board.viewList')}
+        </button>
+      </div>
+
+      {missingLinks.length > 0 && (
+        <div className="rounded-xl border border-amber-200 bg-amber-50/80 p-3">
+          <h3 className="mb-1.5 flex items-center gap-1.5 text-xs font-bold text-amber-900">
+            <Sparkles size={13} className="text-amber-600" />
+            {t('board.missingLinkTitle')}
+          </h3>
+          <div className="flex flex-wrap gap-1.5">
+            {missingLinks.map((h, idx) => (
+              <button
+                key={`${h.kind}-${idx}`}
+                type="button"
+                onClick={() => focus(h.focusNodeId)}
+                className="rounded-lg border border-amber-300 bg-[#fffdf8] px-2.5 py-1 text-left text-xs text-[#1b2a41] transition hover:border-amber-500"
+              >
+                {h.kind === 'locked_bridge'
+                  ? t('board.missingLinkLocked', { a: h.pairLabels[0], b: h.pairLabels[1] })
+                  : t('board.missingLinkCore', { a: h.pairLabels[0], b: h.pairLabels[1], core: h.targetLabel })}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {viewMode === 'list' ? (
+        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">{cards.map(renderCard)}</ul>
+      ) : (
+        <div className="space-y-4">
+          {continents.map((c, idx) => {
+            const members = c.nodeIds
+              .map((id) => cards.find((card) => card.id === id))
+              .filter((x): x is WordNode | PhrasalVerbNode => x !== undefined);
+            if (members.length === 0) return null;
+            const isIsland = c.size === 1;
+            return (
+              <div key={c.id} className="rounded-2xl border border-[#ddd5c7] bg-[#fffdf8]/70 p-3.5">
+                <h3 className="mb-2.5 flex items-center gap-1.5 text-xs font-bold text-[#1b2a41]">
+                  {isIsland ? <MapPin size={13} className="text-amber-600" /> : <Mountain size={13} className="text-[#0d9488]" />}
+                  {isIsland
+                    ? t('board.islandTitle', { index: idx + 1 })
+                    : t('board.continentTitle', { index: idx + 1, count: c.size })}
+                </h3>
+                <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">{members.map(renderCard)}</ul>
               </div>
-              <div className="mt-0.5 text-sm text-slate-600">{n.jaSummary}</div>
-              <div className="mt-2.5 flex flex-wrap items-center gap-1.5 text-[11px] text-slate-500">
-                <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5">
-                  <Link2 size={11} className="text-[#0d9488]" />
-                  {t('board.connections', { count: links })}
-                </span>
-                {!n.isDeepDived && (
-                  <span className="rounded-full bg-amber-100 px-2 py-0.5 font-medium text-amber-800">
-                    {t('board.unexplored')}
-                  </span>
-                )}
-                {hidden > 0 && (
-                  <span className="inline-flex items-center gap-0.5 rounded-full bg-[#f1ece1] px-2 py-0.5 text-[#475569]">
-                    <Lock size={10} />
-                    {t('board.locked', { count: hidden })}
-                  </span>
-                )}
-              </div>
-            </button>
-          </li>
-        );
-      })}
-    </ul>
+            );
+          })}
+        </div>
+      )}
+    </section>
   );
 }
