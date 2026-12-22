@@ -42,7 +42,13 @@
     "members": "Words in this core",
     "particleOnly": "Particle: {{particle}}",
     "dig": "Dig deeper",
-    "digging": "Digging..."
+    "digging": "Digging...",
+    "memo": "Personal note",
+    "memoPlaceholder": "Add your own usage or memory note",
+    "memoSave": "Save note",
+    "memoSaved": "Saved",
+    "sentences": "Appeared in",
+    "senses": "Other senses"
   },
   "solve": {
     "unknown": "???",
@@ -193,5 +199,8 @@
     "landing": "Open introduction page",
     "repo": "GitHub repository",
     "credits": "Third-party libraries"
+  },
+  "speech": {
+    "play": "Pronounce \"{{text}}\""
   }
 }

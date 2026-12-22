@@ -53,6 +53,8 @@ interface AppState {
   commitImport: (sentence: Sentence, selected: ExtractedWord[]) => Promise<void>;
   /** Persist a processed sentence to the history table. */
   recordSentence: (sentence: Sentence) => Promise<void>;
+  /** Update a word's personal memo in IndexedDB and state. */
+  updateMemo: (wordId: string, memo: string) => Promise<void>;
 }
 
 const isSlot = (n: GraphNode | undefined): n is Slot => n?.type === 'word' || n?.type === 'phrasal_verb';
@@ -207,5 +209,15 @@ export const useAppStore = create<AppState>((set, get) => ({
   async recordSentence(sentence) {
     await repo.putSentence(sentence);
     set({ sentences: [sentence, ...get().sentences.filter((x) => x.id !== sentence.id)] });
+  },
+
+  async updateMemo(wordId, memo) {
+    const { nodes } = get();
+    const target = nodes.find((n) => n.id === wordId);
+    if (target?.type !== 'word') return;
+    const trimmed = memo.trim();
+    const updated: WordNode = { ...target, memo: trimmed === '' ? undefined : trimmed };
+    await repo.putNodes([updated]);
+    set({ nodes: nodes.map((n) => (n.id === wordId ? updated : n)) });
   },
 }));
