@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Award, Compass, LayoutGrid, Link2, Lock, MapPin, Mountain, Sparkles } from 'lucide-react';
+import { Award, Compass, ImageDown, LayoutGrid, Link2, Lock, MapPin, Mountain, Sparkles } from 'lucide-react';
 import { useAppStore } from '../../stores/appStore';
 import { computeContinents, connectionCount, findMissingLinks } from '../../domain/graph';
+import { downloadRecordCard } from '../../utils/recordCard';
 import type { PhrasalVerbNode, WordNode } from '../../types';
 
 type ViewMode = 'continents' | 'list';
@@ -11,6 +12,7 @@ export default function BoardView() {
   const { t } = useTranslation();
   const nodes = useAppStore((s) => s.nodes);
   const edges = useAppStore((s) => s.edges);
+  const stats = useAppStore((s) => s.stats);
   const focus = useAppStore((s) => s.focus);
   const importStarter = useAppStore((s) => s.importStarter);
   const [viewMode, setViewMode] = useState<ViewMode>('continents');
@@ -105,9 +107,42 @@ export default function BoardView() {
     );
   };
 
+  const exportRecord = () => {
+    const goldCount = cards.filter((c) => c.rank === 'gold').length;
+    const silverCount = cards.filter((c) => c.rank === 'silver').length;
+    const exCount = cards.filter((c) => c.type === 'word' && c.isExSlot).length;
+    downloadRecordCard({
+      title: t('app.title'),
+      subtitle: t('recordCard.subtitle'),
+      unlockedCount: stats.unlockedCount,
+      islandCount: stats.islandCount,
+      largestContinent: stats.largestContinent,
+      goldCount,
+      silverCount,
+      exCount,
+      labels: {
+        unlocked: t('status.unlocked'),
+        islands: t('status.islands'),
+        continent: t('status.continent'),
+        gold: t('recordCard.gold'),
+        silver: t('recordCard.silver'),
+        ex: t('recordCard.ex'),
+      },
+    });
+  };
+
   return (
     <section className="mx-auto max-w-3xl space-y-4 p-4">
-      <div className="flex flex-wrap items-center justify-end gap-1.5">
+      <div className="flex flex-wrap items-center justify-between gap-1.5">
+        <button
+          type="button"
+          onClick={exportRecord}
+          className="inline-flex items-center gap-1 rounded-full border border-[#ddd5c7] bg-[#fffdf8] px-3 py-1 text-xs font-medium text-slate-600 transition hover:border-[#0d9488] hover:text-[#1b2a41]"
+        >
+          <ImageDown size={12} />
+          {t('recordCard.download')}
+        </button>
+        <div className="flex flex-wrap items-center gap-1.5">
         <button
           type="button"
           onClick={() => setViewMode('continents')}
@@ -132,6 +167,7 @@ export default function BoardView() {
           <LayoutGrid size={12} />
           {t('board.viewList')}
         </button>
+        </div>
       </div>
 
       {missingLinks.length > 0 && (

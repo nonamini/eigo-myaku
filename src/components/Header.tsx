@@ -1,8 +1,8 @@
 import { useTranslation } from 'react-i18next';
-import { BookOpen, Compass, HelpCircle, MapPin, Mountain, Settings, Sparkles, X } from 'lucide-react';
+import { BookOpen, Compass, HelpCircle, MapPin, Mountain, Search, Settings, Sparkles, X } from 'lucide-react';
 import { useAppStore, type GuideTopic } from '../stores/appStore';
 
-export default function Header() {
+export default function Header({ onOpenSearch }: { onOpenSearch: () => void }) {
   const { t } = useTranslation();
   const stats = useAppStore((s) => s.stats);
   const merge = useAppStore((s) => s.mergeNotice);
@@ -89,6 +89,14 @@ export default function Header() {
           <button
             type="button"
             className={`ml-auto ${tabClass(false)}`}
+            onClick={onOpenSearch}
+            aria-label={t('quickSearch.open')}
+          >
+            <Search size={16} />
+          </button>
+          <button
+            type="button"
+            className={tabClass(false)}
             onClick={() => openGuide(currentTopic())}
             aria-label={t('tabs.help')}
           >
