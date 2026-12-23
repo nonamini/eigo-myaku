@@ -43,6 +43,14 @@ export class Repository {
     return { version: 1, exportedAt: Date.now(), nodes, edges, sentences };
   }
 
+  async putAll(data: BackupData): Promise<void> {
+    await Promise.all([
+      this.db.nodes.bulkPut(data.nodes),
+      this.db.edges.bulkPut(data.edges),
+      this.db.sentences.bulkPut(data.sentences),
+    ]);
+  }
+
   putSentence(sentence: Sentence): Promise<string> {
     return this.db.sentences.put(sentence);
   }
