@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { ExternalLink, RefreshCw, Unlink } from 'lucide-react';
+import { Copy, ExternalLink, Eye, EyeOff, RefreshCw, Unlink } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { gistStorage } from '../../storage/gistSync';
 import { useAppStore } from '../../stores/appStore';
@@ -11,7 +11,15 @@ export default function GistSyncSection() {
   const syncWithGist = useAppStore((s) => s.syncWithGist);
 
   const [token, setToken] = useState(gistStorage.getToken());
+  const [showToken, setShowToken] = useState(false);
+  const [tokenCopied, setTokenCopied] = useState(false);
   const [gistId, setGistId] = useState(gistStorage.getGistId());
+
+  const copyToken = async () => {
+    if (token.trim() === '') return;
+    await navigator.clipboard.writeText(token.trim());
+    setTokenCopied(true);
+  };
 
   const saveAndSync = async (e: FormEvent) => {
     e.preventDefault();
@@ -46,15 +54,38 @@ export default function GistSyncSection() {
       <form onSubmit={(e) => void saveAndSync(e)} className="space-y-2">
         <label className="block text-sm">
           <span className="text-slate-700">{t('gistSync.tokenLabel')}</span>
-          <input
-            type="password"
-            autoComplete="off"
-            value={token}
-            onChange={(e) => setToken(e.target.value)}
-            placeholder="ghp_..."
-            className="mt-1 w-full rounded border border-slate-300 px-2 py-1 text-sm"
-          />
+          <div className="mt-1 flex gap-1.5">
+            <input
+              type={showToken ? 'text' : 'password'}
+              autoComplete="off"
+              value={token}
+              onChange={(e) => {
+                setToken(e.target.value);
+                setTokenCopied(false);
+              }}
+              placeholder="ghp_..."
+              className="min-w-0 flex-1 rounded border border-slate-300 px-2 py-1 text-sm"
+            />
+            <button
+              type="button"
+              onClick={() => setShowToken((v) => !v)}
+              aria-label={showToken ? t('settings.hide') : t('settings.show')}
+              className="rounded border border-slate-300 px-2 text-slate-600 hover:bg-slate-50"
+            >
+              {showToken ? <EyeOff size={15} /> : <Eye size={15} />}
+            </button>
+            <button
+              type="button"
+              disabled={token.trim() === ''}
+              onClick={() => void copyToken()}
+              aria-label={t('settings.copy')}
+              className="rounded border border-slate-300 px-2 text-slate-600 hover:bg-slate-50 disabled:opacity-40"
+            >
+              <Copy size={15} />
+            </button>
+          </div>
         </label>
+        {tokenCopied && <p className="text-xs text-emerald-700">{t('settings.copied')}</p>}
         <div className="flex flex-wrap gap-2">
           <button
             type="submit"

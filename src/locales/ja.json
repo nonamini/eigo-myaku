@@ -90,7 +90,11 @@
     "title": "設定",
     "language": "表示言語",
     "langJa": "日本語",
-    "langEn": "English"
+    "langEn": "English",
+    "show": "表示",
+    "hide": "隠す",
+    "copy": "コピー",
+    "copied": "クリップボードにコピーしました。"
   },
   "training": {
     "submit": "AIに送る",
@@ -296,5 +300,16 @@
       "http": "GitHub との通信でエラーが発生しました。",
       "bad_data": "Gist 内のバックアップデータが正しくありません。"
     }
+  },
+  "pairing": {
+    "title": "別端末へ設定を引き継ぐ（QR / URL）",
+    "note": "スマホのカメラで QR コードを読み取るか、引き継ぎ URL を開くと、設定済みの Gemini API キーと GitHub トークンをまとめて別の端末へコピーできます。",
+    "showQr": "QR コードを表示",
+    "hideQr": "QR コードを隠す",
+    "copyUrl": "引き継ぎ URL をコピー",
+    "copied": "引き継ぎ URL をコピーしました。",
+    "qrAlt": "設定引き継ぎ用 QR コード",
+    "warning": "※この QR コードと URL には API キー・トークンが含まれます。他人には絶対に共有しないでください。",
+    "importedNotice": "別の端末から設定（API キー・同期トークン）を引き継ぎました。"
   }
 }
