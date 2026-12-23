@@ -116,7 +116,9 @@
       "wrong": "Incorrect"
     },
     "aiTranslation": "AI translation",
-    "verdictTitle": "Meaning"
+    "verdictTitle": "Meaning",
+    "modeTranslate": "Translation",
+    "modeChallenge": "Writing challenge"
   },
   "import": {
     "title": "Import review",
@@ -229,5 +231,21 @@
     "cardPrompt": "It has been a while since you reviewed this word.",
     "polish": "Mark reviewed (polish)",
     "polished": "Polished"
+  },
+  "challenge": {
+    "needMore": "Unlock at least 2 words on the Board to start the writing challenge.",
+    "targets": "Target words (use all in one sentence)",
+    "reroll": "Reroll",
+    "inputLabel": "Your English sentence",
+    "placeholder": "Write one sentence using all target words...",
+    "submit": "Check with AI",
+    "usedAllYes": "All targets used",
+    "usedAllNo": "Missing target(s)",
+    "naturalness": {
+      "natural": "Natural",
+      "awkward": "Awkward",
+      "incorrect": "Incorrect"
+    },
+    "improved": "Natural example"
   }
 }
