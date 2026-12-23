@@ -247,5 +247,15 @@
       "incorrect": "Incorrect"
     },
     "improved": "Natural example"
+  },
+  "dailyQuote": {
+    "title": "Today's quote",
+    "use": "Use this sentence",
+    "another": "Another one",
+    "category": {
+      "quote": "Quote",
+      "proverb": "Proverb",
+      "everyday": "Everyday"
+    }
   }
 }
