@@ -116,7 +116,9 @@
       "wrong": "誤訳"
     },
     "aiTranslation": "AI訳",
-    "verdictTitle": "意味の通り"
+    "verdictTitle": "意味の通り",
+    "modeTranslate": "翻訳トレーニング",
+    "modeChallenge": "英作文チャレンジ"
   },
   "import": {
     "title": "取り込み確認",
@@ -229,5 +231,21 @@
     "cardPrompt": "しばらく見ていない単語です。確認して磨き直しましょう。",
     "polish": "確認済みにする（磨く）",
     "polished": "磨き直しました"
+  },
+  "challenge": {
+    "needMore": "英作文チャレンジを始めるには、開拓ボードで2語以上解放してください。",
+    "targets": "お題の単語（すべて使って1文作ってみよう）",
+    "reroll": "お題を変える",
+    "inputLabel": "あなたの英文",
+    "placeholder": "お題の単語をすべて使って英文を書いてください...",
+    "submit": "AIに添削してもらう",
+    "usedAllYes": "お題をすべて使用",
+    "usedAllNo": "未使用のお題あり",
+    "naturalness": {
+      "natural": "自然",
+      "awkward": "やや不自然",
+      "incorrect": "不自然・誤り"
+    },
+    "improved": "より自然な表現例"
   }
 }

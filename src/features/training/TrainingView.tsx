@@ -8,6 +8,7 @@ import { useAppStore } from '../../stores/appStore';
 import type { Sentence } from '../../types';
 import ImportConfirm from './ImportConfirm';
 import AssistPanel from './AssistPanel';
+import WritingChallenge from './WritingChallenge';
 
 interface Outcome {
   result: ProcessOneResult;
@@ -19,6 +20,7 @@ export default function TrainingView() {
   const setTab = useAppStore((s) => s.setTab);
   const recordSentence = useAppStore((s) => s.recordSentence);
 
+  const [mode, setMode] = useState<'translate' | 'challenge'>('translate');
   const [direction, setDirection] = useState<Direction>('en_to_ja');
   const [original, setOriginal] = useState('');
   const [mine, setMine] = useState('');
@@ -67,6 +69,30 @@ export default function TrainingView() {
 
   return (
     <section className="mx-auto max-w-3xl space-y-4 p-4">
+      <div className="flex gap-2 text-sm">
+        <button
+          type="button"
+          onClick={() => setMode('translate')}
+          className={`rounded-full px-3.5 py-1 font-medium transition ${
+            mode === 'translate' ? 'bg-[#1b2a41] text-white' : 'border border-[#ddd5c7] bg-[#fffdf8] text-slate-600'
+          }`}
+        >
+          {t('training.modeTranslate')}
+        </button>
+        <button
+          type="button"
+          onClick={() => setMode('challenge')}
+          className={`rounded-full px-3.5 py-1 font-medium transition ${
+            mode === 'challenge' ? 'bg-[#1b2a41] text-white' : 'border border-[#ddd5c7] bg-[#fffdf8] text-slate-600'
+          }`}
+        >
+          {t('training.modeChallenge')}
+        </button>
+      </div>
+      {mode === 'challenge' ? (
+        <WritingChallenge />
+      ) : (
+        <>
       {noKey && (
         <p className="rounded bg-amber-50 p-3 text-sm text-amber-800">
           {t('training.noKey')}{' '}
@@ -138,6 +164,8 @@ export default function TrainingView() {
           )}
           <ImportConfirm key={outcome.sentence.id} sentence={outcome.sentence} words={result.words} />
         </div>
+      )}
+        </>
       )}
     </section>
   );
