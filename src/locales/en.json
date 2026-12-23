@@ -90,7 +90,11 @@
     "title": "Settings",
     "language": "Display language",
     "langJa": "日本語",
-    "langEn": "English"
+    "langEn": "English",
+    "show": "Show",
+    "hide": "Hide",
+    "copy": "Copy",
+    "copied": "Copied to clipboard."
   },
   "training": {
     "submit": "Send to AI",
@@ -296,5 +300,16 @@
       "http": "GitHub API returned an error.",
       "bad_data": "The backup data in the Gist is invalid."
     }
+  },
+  "pairing": {
+    "title": "Pair another device (QR / URL)",
+    "note": "Scan the QR code with your phone camera or open the pairing URL on another device to transfer your Gemini API key and GitHub token.",
+    "showQr": "Show QR code",
+    "hideQr": "Hide QR code",
+    "copyUrl": "Copy pairing URL",
+    "copied": "Pairing URL copied.",
+    "qrAlt": "Device pairing QR code",
+    "warning": "This QR code and URL contain your API key and token. Never share them with anyone else.",
+    "importedNotice": "Imported settings (API key / sync token) from another device."
   }
 }

@@ -10,3 +10,4 @@ Runtime dependencies (all permissive; see each package for full text):
 | dexie | Apache-2.0 |
 | lucide-react | ISC |
 | compromise | MIT |
+| qrcode | MIT |
