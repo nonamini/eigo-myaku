@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Award, Compass, ImageDown, LayoutGrid, Link2, Lock, MapPin, Mountain, Sparkles } from 'lucide-react';
+import { Award, Compass, ImageDown, LayoutGrid, Link2, Lock, MapPin, Mountain, Sparkles, Wrench } from 'lucide-react';
 import { useAppStore } from '../../stores/appStore';
 import { computeContinents, connectionCount, findMissingLinks } from '../../domain/graph';
+import { findRustyNodes, isRusty } from '../../domain/rust';
 import { downloadRecordCard } from '../../utils/recordCard';
 import type { PhrasalVerbNode, WordNode } from '../../types';
 
@@ -23,6 +24,7 @@ export default function BoardView() {
   );
   const continents = useMemo(() => computeContinents(nodes, edges), [nodes, edges]);
   const missingLinks = useMemo(() => findMissingLinks(nodes, edges), [nodes, edges]);
+  const rustyNodes = useMemo(() => findRustyNodes(nodes), [nodes]);
 
   const lockedCount = (id: string): number => {
     const ids = new Set<string>();
@@ -101,6 +103,12 @@ export default function BoardView() {
                 {t('board.locked', { count: hidden })}
               </span>
             )}
+            {isRusty(n) && (
+              <span className="inline-flex items-center gap-0.5 rounded-full bg-orange-100 px-2 py-0.5 font-medium text-orange-800">
+                <Wrench size={10} />
+                {t('rust.badge')}
+              </span>
+            )}
           </div>
         </button>
       </li>
@@ -169,6 +177,27 @@ export default function BoardView() {
         </button>
         </div>
       </div>
+
+      {rustyNodes.length > 0 && (
+        <div className="rounded-xl border border-orange-200 bg-orange-50/80 p-3">
+          <h3 className="mb-1.5 flex items-center gap-1.5 text-xs font-bold text-orange-900">
+            <Wrench size={13} className="text-orange-600" />
+            {t('rust.bannerTitle')}
+          </h3>
+          <div className="flex flex-wrap gap-1.5">
+            {rustyNodes.slice(0, 5).map((n) => (
+              <button
+                key={n.id}
+                type="button"
+                onClick={() => focus(n.id)}
+                className="rounded-lg border border-orange-300 bg-[#fffdf8] px-2.5 py-1 text-xs font-medium text-[#1b2a41] transition hover:border-orange-500"
+              >
+                {n.lemma}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
 
       {missingLinks.length > 0 && (
         <div className="rounded-xl border border-amber-200 bg-amber-50/80 p-3">
