@@ -1,11 +1,14 @@
 import { useState, type FormEvent } from 'react';
+import { RefreshCw, Sparkles } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { processOne } from '../../ai/processOne';
 import { GeminiError } from '../../ai/gemini';
 import { InvalidAiResponseError, type Direction, type ProcessOneResult } from '../../ai/schemas';
+import { getDailyQuote, pickNextQuote } from '../../data/dailyQuotes';
 import { settingsStorage } from '../../storage/settings';
 import { useAppStore } from '../../stores/appStore';
 import type { Sentence } from '../../types';
+import SpeakButton from '../../components/SpeakButton';
 import ImportConfirm from './ImportConfirm';
 import AssistPanel from './AssistPanel';
 import WritingChallenge from './WritingChallenge';
@@ -21,6 +24,7 @@ export default function TrainingView() {
   const recordSentence = useAppStore((s) => s.recordSentence);
 
   const [mode, setMode] = useState<'translate' | 'challenge'>('translate');
+  const [quote, setQuote] = useState(() => getDailyQuote());
   const [direction, setDirection] = useState<Direction>('en_to_ja');
   const [original, setOriginal] = useState('');
   const [mine, setMine] = useState('');
@@ -93,6 +97,45 @@ export default function TrainingView() {
         <WritingChallenge />
       ) : (
         <>
+          <div className="rounded-xl border border-[#ddd5c7] bg-[#fffdf8] p-3.5 shadow-sm">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1b2a41]">
+                <Sparkles size={13} className="text-[#0d9488]" />
+                {t('dailyQuote.title')}
+                <span className="rounded-full bg-[#f1ece1] px-2 py-0.5 text-[10px] font-medium text-slate-600">
+                  {t(`dailyQuote.category.${quote.category}`)}
+                </span>
+              </span>
+              <SpeakButton text={quote.text} />
+            </div>
+            <p className="mt-2 text-sm font-medium text-[#1b2a41]">"{quote.text}"</p>
+            <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
+              <span className="text-xs text-slate-500">— {quote.author}</span>
+              <div className="flex gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setQuote(pickNextQuote(quote.id))}
+                  className="inline-flex items-center gap-1 rounded border border-[#ddd5c7] bg-white px-2.5 py-1 text-xs text-slate-600 hover:border-[#0d9488]"
+                >
+                  <RefreshCw size={11} />
+                  {t('dailyQuote.another')}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setDirection('en_to_ja');
+                    setOriginal(quote.text);
+                    setMine('');
+                    setOutcome(null);
+                    setError(null);
+                  }}
+                  className="rounded bg-[#0d9488] px-2.5 py-1 text-xs font-medium text-white hover:bg-[#0f766e]"
+                >
+                  {t('dailyQuote.use')}
+                </button>
+              </div>
+            </div>
+          </div>
       {noKey && (
         <p className="rounded bg-amber-50 p-3 text-sm text-amber-800">
           {t('training.noKey')}{' '}

@@ -247,5 +247,15 @@
       "incorrect": "不自然・誤り"
     },
     "improved": "より自然な表現例"
+  },
+  "dailyQuote": {
+    "title": "今日の一言・名言",
+    "use": "この文で挑戦",
+    "another": "別の文を見る",
+    "category": {
+      "quote": "名言",
+      "proverb": "ことわざ",
+      "everyday": "日常表現"
+    }
   }
 }
