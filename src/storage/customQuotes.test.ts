@@ -16,6 +16,12 @@ describe('parseCustomQuotesJson', () => {
     expect(res[0]?.id.startsWith('custom_')).toBe(true);
   });
 
+  it('strips markdown code fences before parsing', () => {
+    const res = parseCustomQuotesJson('```json\n[{"text":"He put off the trip.","author":"AI","category":"everyday"}]\n```');
+    expect(res).toHaveLength(1);
+    expect(res[0]?.text).toBe('He put off the trip.');
+  });
+
   it('rejects invalid JSON, non-arrays, and empty packs', () => {
     expect(() => parseCustomQuotesJson('{bad')).toThrow(InvalidQuotePackError);
     expect(() => parseCustomQuotesJson('{}')).toThrow(InvalidQuotePackError);

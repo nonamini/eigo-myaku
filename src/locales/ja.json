@@ -281,7 +281,9 @@
     "imported": "{{added}}件を追加しました（合計 {{total}}件）。",
     "invalid": "JSONパックの形式が正しくありません。",
     "clear": "追加分をリセット",
-    "cleared": "追加分の例文をリセットしました。"
+    "cleared": "追加分の例文をリセットしました。",
+    "pastePlaceholder": "ここに AI が生成した JSON をそのまま貼り付け（```json ... ``` 付きでも可）",
+    "importPaste": "貼り付けた JSON を読み込む"
   },
   "gistSync": {
     "title": "複数端末同期（GitHub Gist）",

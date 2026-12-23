@@ -14,8 +14,23 @@ export default function QuotePackSection() {
   const { t } = useTranslation();
   const fileRef = useRef<HTMLInputElement>(null);
   const [count, setCount] = useState(() => loadCustomQuotes().length);
+  const [pasteText, setPasteText] = useState('');
   const [message, setMessage] = useState<string | null>(null);
   const [isError, setIsError] = useState(false);
+
+  const importRaw = (raw: string, clearPaste: boolean) => {
+    try {
+      const items = parseCustomQuotesJson(raw);
+      const res = addCustomQuotes(items);
+      setCount(res.total);
+      if (clearPaste) setPasteText('');
+      setIsError(false);
+      setMessage(t('quotePack.imported', { added: res.added, total: res.total }));
+    } catch (err) {
+      setIsError(true);
+      setMessage(err instanceof InvalidQuotePackError ? t('quotePack.invalid') : t('training.error.unknown'));
+    }
+  };
 
   const copyPrompt = async () => {
     try {
@@ -32,16 +47,7 @@ export default function QuotePackSection() {
     const file = e.target.files?.[0];
     e.target.value = '';
     if (!file) return;
-    try {
-      const items = parseCustomQuotesJson(await file.text());
-      const res = addCustomQuotes(items);
-      setCount(res.total);
-      setIsError(false);
-      setMessage(t('quotePack.imported', { added: res.added, total: res.total }));
-    } catch (err) {
-      setIsError(true);
-      setMessage(err instanceof InvalidQuotePackError ? t('quotePack.invalid') : t('training.error.unknown'));
-    }
+    importRaw(await file.text(), false);
   };
 
   const clear = () => {
@@ -88,6 +94,23 @@ export default function QuotePackSection() {
           </button>
         )}
         <input ref={fileRef} type="file" accept="application/json,.json" className="hidden" onChange={(e) => void onFile(e)} />
+      </div>
+      <div className="space-y-1.5">
+        <textarea
+          value={pasteText}
+          onChange={(e) => setPasteText(e.target.value)}
+          rows={3}
+          placeholder={t('quotePack.pastePlaceholder')}
+          className="w-full rounded border border-slate-300 px-2 py-1 font-mono text-xs"
+        />
+        <button
+          type="button"
+          disabled={pasteText.trim() === ''}
+          onClick={() => importRaw(pasteText, true)}
+          className="rounded border border-slate-300 px-3 py-1 text-xs text-slate-700 disabled:opacity-40"
+        >
+          {t('quotePack.importPaste')}
+        </button>
       </div>
       {message && <p role="status" className={`text-xs ${isError ? 'text-red-700' : 'text-emerald-700'}`}>{message}</p>}
     </div>

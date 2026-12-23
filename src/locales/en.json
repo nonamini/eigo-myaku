@@ -281,7 +281,9 @@
     "imported": "Added {{added}} sentences (total {{total}}).",
     "invalid": "The quote pack JSON format is not valid.",
     "clear": "Clear custom",
-    "cleared": "Cleared custom quotes."
+    "cleared": "Cleared custom quotes.",
+    "pastePlaceholder": "Paste AI-generated JSON here (```json ... ``` fences are also fine)",
+    "importPaste": "Import pasted JSON"
   },
   "gistSync": {
     "title": "Multi-device Sync (GitHub Gist)",
