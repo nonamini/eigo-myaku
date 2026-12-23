@@ -83,6 +83,7 @@ export default function TrainingView() {
         apiKey: settingsStorage.getApiKey(),
         model: settingsStorage.getModel(),
       });
+      setQuote({ id: `ai_${Date.now()}`, text: res.text, author: res.author, category: 'everyday' });
       setDirection('en_to_ja');
       setOriginal(res.text);
       setMine('');
@@ -113,6 +114,7 @@ export default function TrainingView() {
         createdAt: Date.now(),
       };
       await recordSentence(sentence);
+      setQuote({ id: `ai_${Date.now()}`, text: res.original, author: 'AI', category: 'everyday' });
       setDirection('en_to_ja');
       setOriginal(res.original);
       setMine('');
