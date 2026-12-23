@@ -56,6 +56,11 @@ export function getAllQuotes(custom: readonly DailyQuote[] = []): readonly Daily
   return custom.length === 0 ? DAILY_QUOTES : [...DAILY_QUOTES, ...custom];
 }
 
+export function filterUnusedQuotes(pool: readonly DailyQuote[], usedOriginals: readonly string[]): DailyQuote[] {
+  const used = new Set(usedOriginals.map((s) => s.trim().toLowerCase()).filter((s) => s !== ''));
+  return pool.filter((q) => !used.has(q.text.trim().toLowerCase()));
+}
+
 export function getDailyQuote(date = new Date(), pool: readonly DailyQuote[] = DAILY_QUOTES): DailyQuote {
   const list = pool.length > 0 ? pool : DAILY_QUOTES;
   const key = date.toISOString().slice(0, 10);

@@ -1,11 +1,11 @@
-import { useMemo, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { RefreshCw, Sparkles, Wand2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { processOne } from '../../ai/processOne';
 import { generateSentenceAndAnalyze, generateSentenceOnly } from '../../ai/generateQuote';
 import { GeminiError } from '../../ai/gemini';
 import { InvalidAiResponseError, type Direction, type ProcessOneResult } from '../../ai/schemas';
-import { getAllQuotes, getDailyQuote, pickNextQuote } from '../../data/dailyQuotes';
+import { filterUnusedQuotes, getAllQuotes, getDailyQuote, pickNextQuote } from '../../data/dailyQuotes';
 import { loadCustomQuotes } from '../../storage/customQuotes';
 import { settingsStorage } from '../../storage/settings';
 import { useAppStore } from '../../stores/appStore';
@@ -24,11 +24,23 @@ export default function TrainingView() {
   const { t } = useTranslation();
   const setTab = useAppStore((s) => s.setTab);
   const recordSentence = useAppStore((s) => s.recordSentence);
+  const sentences = useAppStore((s) => s.sentences);
 
   const [mode, setMode] = useState<'translate' | 'challenge'>('translate');
-  const quotePool = useMemo(() => getAllQuotes(loadCustomQuotes()), []);
-  const [quote, setQuote] = useState(() => getDailyQuote(new Date(), quotePool));
+  const allQuotes = useMemo(() => getAllQuotes(loadCustomQuotes()), []);
+  const unusedPool = useMemo(
+    () => filterUnusedQuotes(allQuotes, sentences.map((s) => s.original)),
+    [allQuotes, sentences],
+  );
+  const activePool = unusedPool.length > 0 ? unusedPool : allQuotes;
+  const [quote, setQuote] = useState(() => getDailyQuote(new Date(), activePool));
   const [genBusy, setGenBusy] = useState(false);
+
+  useEffect(() => {
+    if (!quote.id.startsWith('ai_') && unusedPool.length > 0 && !unusedPool.some((q) => q.id === quote.id)) {
+      setQuote(getDailyQuote(new Date(), unusedPool));
+    }
+  }, [quote.id, unusedPool]);
   const [direction, setDirection] = useState<Direction>('en_to_ja');
   const [original, setOriginal] = useState('');
   const [mine, setMine] = useState('');
@@ -164,7 +176,7 @@ export default function TrainingView() {
                   {t(`dailyQuote.category.${quote.category}`)}
                 </span>
                 <span className="text-[10px] text-slate-400">
-                  {t('dailyQuote.poolCount', { count: quotePool.length })}
+                  {t('dailyQuote.poolCount', { count: unusedPool.length })}
                 </span>
               </span>
               <SpeakButton text={quote.text} />
@@ -175,7 +187,7 @@ export default function TrainingView() {
               <div className="flex flex-wrap gap-1.5">
                 <button
                   type="button"
-                  onClick={() => setQuote(pickNextQuote(quote.id, quotePool))}
+                  onClick={() => setQuote(pickNextQuote(quote.id, activePool))}
                   className="inline-flex items-center gap-1 rounded border border-[#ddd5c7] bg-white px-2.5 py-1 text-xs text-slate-600 hover:border-[#0d9488]"
                 >
                   <RefreshCw size={11} />
