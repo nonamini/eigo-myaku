@@ -52,18 +52,24 @@ export const DAILY_QUOTES: readonly DailyQuote[] = [
   { id: 'e12', text: 'The children burst out laughing when the dog chased its own tail.', author: 'Everyday', category: 'everyday' },
 ];
 
-export function getDailyQuote(date = new Date()): DailyQuote {
+export function getAllQuotes(custom: readonly DailyQuote[] = []): readonly DailyQuote[] {
+  return custom.length === 0 ? DAILY_QUOTES : [...DAILY_QUOTES, ...custom];
+}
+
+export function getDailyQuote(date = new Date(), pool: readonly DailyQuote[] = DAILY_QUOTES): DailyQuote {
+  const list = pool.length > 0 ? pool : DAILY_QUOTES;
   const key = date.toISOString().slice(0, 10);
   let hash = 0;
   for (let i = 0; i < key.length; i++) {
     hash = (hash * 31 + key.charCodeAt(i)) >>> 0;
   }
-  const picked = DAILY_QUOTES[hash % DAILY_QUOTES.length];
-  return picked ?? DAILY_QUOTES[0]!;
+  const picked = list[hash % list.length];
+  return picked ?? list[0]!;
 }
 
-export function pickNextQuote(currentId: string): DailyQuote {
-  const idx = DAILY_QUOTES.findIndex((q) => q.id === currentId);
-  const next = DAILY_QUOTES[(idx + 1) % DAILY_QUOTES.length];
-  return next ?? DAILY_QUOTES[0]!;
+export function pickNextQuote(currentId: string, pool: readonly DailyQuote[] = DAILY_QUOTES): DailyQuote {
+  const list = pool.length > 0 ? pool : DAILY_QUOTES;
+  const idx = list.findIndex((q) => q.id === currentId);
+  const next = list[(idx + 1) % list.length];
+  return next ?? list[0]!;
 }

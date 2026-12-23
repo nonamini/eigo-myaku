@@ -256,6 +256,23 @@
       "quote": "名言",
       "proverb": "ことわざ",
       "everyday": "日常表現"
-    }
+    },
+    "genOnly": "AIで文だけ生成（自力訳用）",
+    "genAndAnalyze": "AIで生成＆一括分解（1回で完了）",
+    "generating": "生成中...",
+    "poolCount": "収録 {{count}}件"
+  },
+  "quotePack": {
+    "title": "名言・例文パックの追加",
+    "note": "外部のAI（ChatGPT や Gemini 等）で30文のJSONを生成し、ここから読み込んで「今日の一言」の収録数を増やせます。",
+    "count": "追加済み {{count}}件",
+    "copyPrompt": "AI生成用プロンプトをコピー",
+    "copied": "プロンプトをクリップボードにコピーしました。",
+    "copyFailed": "コピーに失敗しました。",
+    "import": "JSONパックを読み込む",
+    "imported": "{{added}}件を追加しました（合計 {{total}}件）。",
+    "invalid": "JSONパックの形式が正しくありません。",
+    "clear": "追加分をリセット",
+    "cleared": "追加分の例文をリセットしました。"
   }
 }

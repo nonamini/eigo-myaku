@@ -1,10 +1,12 @@
-import { useState, type FormEvent } from 'react';
-import { RefreshCw, Sparkles } from 'lucide-react';
+import { useMemo, useState, type FormEvent } from 'react';
+import { RefreshCw, Sparkles, Wand2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { processOne } from '../../ai/processOne';
+import { generateSentenceAndAnalyze, generateSentenceOnly } from '../../ai/generateQuote';
 import { GeminiError } from '../../ai/gemini';
 import { InvalidAiResponseError, type Direction, type ProcessOneResult } from '../../ai/schemas';
-import { getDailyQuote, pickNextQuote } from '../../data/dailyQuotes';
+import { getAllQuotes, getDailyQuote, pickNextQuote } from '../../data/dailyQuotes';
+import { loadCustomQuotes } from '../../storage/customQuotes';
 import { settingsStorage } from '../../storage/settings';
 import { useAppStore } from '../../stores/appStore';
 import type { Sentence } from '../../types';
@@ -24,7 +26,9 @@ export default function TrainingView() {
   const recordSentence = useAppStore((s) => s.recordSentence);
 
   const [mode, setMode] = useState<'translate' | 'challenge'>('translate');
-  const [quote, setQuote] = useState(() => getDailyQuote());
+  const quotePool = useMemo(() => getAllQuotes(loadCustomQuotes()), []);
+  const [quote, setQuote] = useState(() => getDailyQuote(new Date(), quotePool));
+  const [genBusy, setGenBusy] = useState(false);
   const [direction, setDirection] = useState<Direction>('en_to_ja');
   const [original, setOriginal] = useState('');
   const [mine, setMine] = useState('');
@@ -71,6 +75,58 @@ export default function TrainingView() {
   const noKey = settingsStorage.getApiKey() === '';
   const result = outcome?.result ?? null;
 
+  const runGenOnly = async () => {
+    setGenBusy(true);
+    setError(null);
+    try {
+      const res = await generateSentenceOnly({
+        apiKey: settingsStorage.getApiKey(),
+        model: settingsStorage.getModel(),
+      });
+      setDirection('en_to_ja');
+      setOriginal(res.text);
+      setMine('');
+      setOutcome(null);
+    } catch (err) {
+      if (err instanceof GeminiError) setError(t(`training.error.${err.kind}`));
+      else if (err instanceof InvalidAiResponseError) setError(t('training.error.bad_response'));
+      else setError(t('training.error.unknown'));
+    } finally {
+      setGenBusy(false);
+    }
+  };
+
+  const runGenAndAnalyze = async () => {
+    setGenBusy(true);
+    setError(null);
+    try {
+      const res = await generateSentenceAndAnalyze({
+        apiKey: settingsStorage.getApiKey(),
+        model: settingsStorage.getModel(),
+      });
+      const sentence: Sentence = {
+        id: `sent_${Date.now()}`,
+        direction: 'en_to_ja',
+        original: res.original,
+        aiTranslation: res.result.aiTranslation,
+        wordIds: [],
+        createdAt: Date.now(),
+      };
+      await recordSentence(sentence);
+      setDirection('en_to_ja');
+      setOriginal(res.original);
+      setMine('');
+      setOutcome({ result: res.result, sentence });
+    } catch (err) {
+      setOutcome(null);
+      if (err instanceof GeminiError) setError(t(`training.error.${err.kind}`));
+      else if (err instanceof InvalidAiResponseError) setError(t('training.error.bad_response'));
+      else setError(t('training.error.unknown'));
+    } finally {
+      setGenBusy(false);
+    }
+  };
+
   return (
     <section className="mx-auto max-w-3xl space-y-4 p-4">
       <div className="flex gap-2 text-sm">
@@ -105,16 +161,19 @@ export default function TrainingView() {
                 <span className="rounded-full bg-[#f1ece1] px-2 py-0.5 text-[10px] font-medium text-slate-600">
                   {t(`dailyQuote.category.${quote.category}`)}
                 </span>
+                <span className="text-[10px] text-slate-400">
+                  {t('dailyQuote.poolCount', { count: quotePool.length })}
+                </span>
               </span>
               <SpeakButton text={quote.text} />
             </div>
             <p className="mt-2 text-sm font-medium text-[#1b2a41]">"{quote.text}"</p>
             <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs text-slate-500">— {quote.author}</span>
-              <div className="flex gap-1.5">
+              <div className="flex flex-wrap gap-1.5">
                 <button
                   type="button"
-                  onClick={() => setQuote(pickNextQuote(quote.id))}
+                  onClick={() => setQuote(pickNextQuote(quote.id, quotePool))}
                   className="inline-flex items-center gap-1 rounded border border-[#ddd5c7] bg-white px-2.5 py-1 text-xs text-slate-600 hover:border-[#0d9488]"
                 >
                   <RefreshCw size={11} />
@@ -135,6 +194,28 @@ export default function TrainingView() {
                 </button>
               </div>
             </div>
+            {!noKey && (
+              <div className="mt-2.5 flex flex-wrap items-center gap-1.5 border-t border-[#e5dfd3] pt-2.5">
+                <button
+                  type="button"
+                  disabled={genBusy}
+                  onClick={() => void runGenOnly()}
+                  className="inline-flex items-center gap-1 rounded border border-[#1b2a41]/30 bg-white px-2.5 py-1 text-xs font-medium text-[#1b2a41] hover:border-[#1b2a41] disabled:opacity-40"
+                >
+                  <Wand2 size={11} />
+                  {genBusy ? t('dailyQuote.generating') : t('dailyQuote.genOnly')}
+                </button>
+                <button
+                  type="button"
+                  disabled={genBusy}
+                  onClick={() => void runGenAndAnalyze()}
+                  className="inline-flex items-center gap-1 rounded bg-[#1b2a41] px-2.5 py-1 text-xs font-medium text-white hover:bg-[#2a3f5f] disabled:opacity-40"
+                >
+                  <Sparkles size={11} />
+                  {genBusy ? t('dailyQuote.generating') : t('dailyQuote.genAndAnalyze')}
+                </button>
+              </div>
+            )}
           </div>
       {noKey && (
         <p className="rounded bg-amber-50 p-3 text-sm text-amber-800">

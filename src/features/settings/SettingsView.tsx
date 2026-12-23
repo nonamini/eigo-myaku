@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { settingsStorage } from '../../storage/settings';
 import { DEFAULT_MODEL } from '../../ai/gemini';
 import BackupSection from './BackupSection';
+import QuotePackSection from './QuotePackSection';
 import AboutSection from './AboutSection';
 
 export default function SettingsView() {
@@ -80,6 +81,7 @@ export default function SettingsView() {
         </div>
       </div>
       <BackupSection />
+      <QuotePackSection />
       <AboutSection />
     </section>
   );
