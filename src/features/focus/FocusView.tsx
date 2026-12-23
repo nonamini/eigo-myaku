@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeft, Award, BookOpen, Compass, FlaskConical, GitBranch, Layers, Sparkles } from 'lucide-react';
+import { ArrowLeft, Award, BookOpen, Compass, FlaskConical, GitBranch, Layers, Sparkles, Wrench } from 'lucide-react';
 import { useAppStore } from '../../stores/appStore';
 import type { GraphEdge, GraphNode, Relation, WordNode } from '../../types';
 import { nodeLabel, nodeSummary } from '../../components/nodeDisplay';
 import SpeakButton from '../../components/SpeakButton';
 import { normalizeLemma } from '../../domain/identity';
+import { isRusty } from '../../domain/rust';
 import NeighborCard, { type AccentKind } from './NeighborCard';
 import DeepDiveButton from './DeepDiveButton';
 
@@ -38,6 +39,7 @@ export default function FocusView({ focusId }: { focusId: string }) {
   const focus = useAppStore((s) => s.focus);
   const unfocus = useAppStore((s) => s.unfocus);
   const updateMemo = useAppStore((s) => s.updateMemo);
+  const markReviewed = useAppStore((s) => s.markReviewed);
 
   const center = nodes.find((n) => n.id === focusId);
   const [memo, setMemo] = useState(center?.type === 'word' ? (center.memo ?? '') : '');
@@ -217,6 +219,22 @@ export default function FocusView({ focusId }: { focusId: string }) {
             </p>
           )}
           {center.type === 'word' && !center.isDeepDived && <DeepDiveButton id={center.id} />}
+
+          {(center.type === 'word' || center.type === 'phrasal_verb') && isRusty(center) && (
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-orange-200 bg-orange-50 px-3 py-2">
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-orange-900">
+                <Wrench size={13} className="text-orange-600" />
+                {t('rust.cardPrompt')}
+              </span>
+              <button
+                type="button"
+                onClick={() => void markReviewed(center.id)}
+                className="rounded-md bg-orange-600 px-2.5 py-1 text-xs font-medium text-white transition hover:bg-orange-700"
+              >
+                {t('rust.polish')}
+              </button>
+            </div>
+          )}
 
           {center.type === 'word' && (
             <div className="mt-4 space-y-3 border-t border-[#e5dfd3] pt-3">

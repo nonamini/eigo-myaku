@@ -222,5 +222,12 @@
     "gold": "Gold rank",
     "silver": "Silver rank",
     "ex": "EX finds"
+  },
+  "rust": {
+    "bannerTitle": "Rusty bridges (not reviewed for 14+ days)",
+    "badge": "Rusty",
+    "cardPrompt": "It has been a while since you reviewed this word.",
+    "polish": "Mark reviewed (polish)",
+    "polished": "Polished"
   }
 }

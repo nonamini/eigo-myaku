@@ -55,6 +55,8 @@ interface AppState {
   recordSentence: (sentence: Sentence) => Promise<void>;
   /** Update a word's personal memo in IndexedDB and state. */
   updateMemo: (wordId: string, memo: string) => Promise<void>;
+  /** Mark a word or phrasal verb as reviewed right now (polishes a rusty bridge). */
+  markReviewed: (id: string) => Promise<void>;
 }
 
 const isSlot = (n: GraphNode | undefined): n is Slot => n?.type === 'word' || n?.type === 'phrasal_verb';
@@ -172,6 +174,15 @@ export const useAppStore = create<AppState>((set, get) => ({
     return verdict;
   },
 
+  async markReviewed(id) {
+    const { nodes } = get();
+    const target = nodes.find((n) => n.id === id);
+    if (!isSlot(target)) return;
+    const updated: Slot = { ...target, lastReviewedAt: Date.now() };
+    await repo.putNodes([updated]);
+    set({ nodes: nodes.map((n) => (n.id === id ? updated : n)) });
+  },
+
   async solve(slotId, mode, input) {
     const { nodes, edges, stats: before } = get();
     const target = nodes.find((n) => n.id === slotId);
@@ -191,7 +202,7 @@ export const useAppStore = create<AppState>((set, get) => ({
 
     const node = nodes.find((n) => n.id === unlockId);
     if (!isSlot(node)) return 'miss';
-    const updated: Slot = { ...node, status: 'unlocked', rank: mergeRank(node.rank, mode) };
+    const updated: Slot = { ...node, status: 'unlocked', rank: mergeRank(node.rank, mode), lastReviewedAt: Date.now() };
     await repo.putNodes([updated]);
     const nextNodes = nodes.map((n) => (n.id === updated.id ? updated : n));
     const after = computeStats(nextNodes, edges);

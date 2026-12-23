@@ -20,6 +20,7 @@ export interface WordNode {
   isDeepDived: boolean;
   sentenceIds: string[];
   memo?: string;
+  lastReviewedAt?: number;
 }
 
 export interface PhrasalVerbNode {
@@ -33,6 +34,7 @@ export interface PhrasalVerbNode {
   status: NodeStatus;
   rank: Rank;
   isDeepDived: boolean;
+  lastReviewedAt?: number;
 }
 
 export interface ConceptNode {
