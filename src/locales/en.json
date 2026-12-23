@@ -71,7 +71,11 @@
   "rank": {
     "normal": "Normal",
     "silver": "Silver",
-    "gold": "Gold"
+    "gold": "Gold",
+    "tooltip": {
+      "silver": "Silver rank: decoded with hint",
+      "gold": "Gold rank: decoded without hint"
+    }
   },
   "merge": {
     "notice": "Continents merged: islands {{before}} → {{after}}",

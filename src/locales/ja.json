@@ -71,7 +71,11 @@
   "rank": {
     "normal": "通常",
     "silver": "銀",
-    "gold": "金"
+    "gold": "金",
+    "tooltip": {
+      "silver": "銀ランク：ヒント付き（頭文字・文字数）で自力解読",
+      "gold": "金ランク：ノーヒントで自力解読"
+    }
   },
   "merge": {
     "notice": "大陸が合流しました: 孤島 {{before}} → {{after}}",
