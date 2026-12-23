@@ -1,3 +1,5 @@
+import type { DailyQuote } from './data/dailyQuotes';
+
 export type NodeStatus = 'unlocked' | 'locked';
 export type Rank = 'normal' | 'silver' | 'gold';
 export type Pos = 'verb' | 'noun' | 'adjective' | 'adverb' | 'preposition' | 'other';
@@ -92,4 +94,5 @@ export interface BackupData {
   nodes: GraphNode[];
   edges: GraphEdge[];
   sentences: Sentence[];
+  customQuotes?: DailyQuote[];
 }
