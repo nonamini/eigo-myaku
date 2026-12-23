@@ -27,9 +27,13 @@ const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === 'obj
 const str = (v: unknown): string => (typeof v === 'string' ? v.trim() : '');
 
 export function parseCustomQuotesJson(raw: string): DailyQuote[] {
+  const cleaned = raw
+    .trim()
+    .replace(/^```(?:json)?\s*/i, '')
+    .replace(/\s*```$/, '');
   let parsed: unknown;
   try {
-    parsed = JSON.parse(raw) as unknown;
+    parsed = JSON.parse(cleaned) as unknown;
   } catch {
     throw new InvalidQuotePackError('invalid json');
   }
