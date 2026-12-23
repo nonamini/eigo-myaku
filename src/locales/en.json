@@ -256,6 +256,23 @@
       "quote": "Quote",
       "proverb": "Proverb",
       "everyday": "Everyday"
-    }
+    },
+    "genOnly": "AI: sentence only (self-translate)",
+    "genAndAnalyze": "AI: generate & analyze (1 call)",
+    "generating": "Generating...",
+    "poolCount": "{{count}} in pool"
+  },
+  "quotePack": {
+    "title": "Custom Quote Pack",
+    "note": "Copy the prompt below to generate 30 sentences with any external AI, then import the JSON file here to expand your quote pool.",
+    "count": "{{count}} custom",
+    "copyPrompt": "Copy AI generation prompt",
+    "copied": "Prompt copied to clipboard.",
+    "copyFailed": "Could not copy prompt.",
+    "import": "Import JSON pack",
+    "imported": "Added {{added}} sentences (total {{total}}).",
+    "invalid": "The quote pack JSON format is not valid.",
+    "clear": "Clear custom",
+    "cleared": "Cleared custom quotes."
   }
 }
