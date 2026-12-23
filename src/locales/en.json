@@ -278,5 +278,23 @@
     "invalid": "The quote pack JSON format is not valid.",
     "clear": "Clear custom",
     "cleared": "Cleared custom quotes."
+  },
+  "gistSync": {
+    "title": "Multi-device Sync (GitHub Gist)",
+    "note": "Sync and non-destructively merge your data across devices via your own secret GitHub Gist. Your token stays in this browser only.",
+    "createToken": "Create a gist-only token on GitHub",
+    "tokenLabel": "GitHub Personal Access Token (gist scope)",
+    "saveAndSync": "Save & Sync now",
+    "syncing": "Syncing...",
+    "synced": "Synced.",
+    "syncNow": "Sync with Gist",
+    "disconnect": "Disconnect",
+    "error": {
+      "no_token": "GitHub token is not set.",
+      "auth": "Invalid token or missing gist scope.",
+      "network": "A network error occurred.",
+      "http": "GitHub API returned an error.",
+      "bad_data": "The backup data in the Gist is invalid."
+    }
   }
 }

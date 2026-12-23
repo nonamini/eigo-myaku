@@ -10,7 +10,9 @@ import type { ExtractedWord } from '../ai/schemas';
 import { runDeepDive } from '../ai/deepDive';
 import { buildDeepDive } from '../domain/deepDive';
 import { parseBackup } from '../domain/backup';
+import { mergeBackups } from '../domain/mergeBackup';
 import { settingsStorage } from '../storage/settings';
+import { findExistingGist, gistStorage, GistSyncError, pullGist, pushGist } from '../storage/gistSync';
 import { runJudge, type JudgeResult } from '../ai/judge';
 import { buildExSlot } from '../domain/exSlot';
 import type { GraphEdge, GraphNode, PhrasalVerbNode, Sentence, WordNode } from '../types';
@@ -32,6 +34,8 @@ interface AppState {
   focusId: string | null;
   guideTopic: GuideTopic | null;
   mergeNotice: { before: number; after: number } | null;
+  syncStatus: 'idle' | 'syncing' | 'ok' | 'error';
+  syncErrorKind: string | null;
   load: () => Promise<void>;
   setTab: (tab: Tab) => void;
   focus: (id: string) => void;
@@ -57,6 +61,8 @@ interface AppState {
   updateMemo: (wordId: string, memo: string) => Promise<void>;
   /** Mark a word or phrasal verb as reviewed right now (polishes a rusty bridge). */
   markReviewed: (id: string) => Promise<void>;
+  /** Sync local DB with private GitHub Gist (non-destructive merge + push). */
+  syncWithGist: () => Promise<void>;
 }
 
 const isSlot = (n: GraphNode | undefined): n is Slot => n?.type === 'word' || n?.type === 'phrasal_verb';
@@ -71,12 +77,18 @@ export const useAppStore = create<AppState>((set, get) => ({
   focusId: null,
   guideTopic: null,
   mergeNotice: null,
+  syncStatus: 'idle',
+  syncErrorKind: null,
 
   async load() {
+    const wasLoaded = get().loaded;
     await repo.importMissing({ version: 1, exportedAt: 0, nodes: [...CORE_CONCEPTS], edges: [], sentences: [] });
     const [nodes, edges] = await Promise.all([repo.listNodes(), repo.listEdges()]);
     const sentences = await repo.listSentences();
     set({ nodes, edges, sentences, stats: computeStats(nodes, edges), loaded: true });
+    if (!wasLoaded && gistStorage.getToken() !== '') {
+      void get().syncWithGist();
+    }
   },
 
   setTab: (tab) => set({ tab, guideTopic: null }),
@@ -181,6 +193,29 @@ export const useAppStore = create<AppState>((set, get) => ({
     const updated: Slot = { ...target, lastReviewedAt: Date.now() };
     await repo.putNodes([updated]);
     set({ nodes: nodes.map((n) => (n.id === id ? updated : n)) });
+  },
+
+  async syncWithGist() {
+    const token = gistStorage.getToken();
+    if (token === '' || get().syncStatus === 'syncing') return;
+    set({ syncStatus: 'syncing', syncErrorKind: null });
+    try {
+      const local = await repo.exportAll();
+      let gistId = gistStorage.getGistId() || (await findExistingGist(token));
+      let merged = local;
+      if (gistId) {
+        const remote = await pullGist(token, gistId);
+        merged = mergeBackups(local, remote);
+        await repo.putAll(merged);
+      }
+      gistId = await pushGist(token, gistId, merged);
+      gistStorage.setGistId(gistId);
+      const [nodes, edges, sentences] = await Promise.all([repo.listNodes(), repo.listEdges(), repo.listSentences()]);
+      set({ nodes, edges, sentences, stats: computeStats(nodes, edges), syncStatus: 'ok', syncErrorKind: null });
+    } catch (err) {
+      const kind = err instanceof GistSyncError ? err.kind : 'network';
+      set({ syncStatus: 'error', syncErrorKind: kind });
+    }
   },
 
   async solve(slotId, mode, input) {

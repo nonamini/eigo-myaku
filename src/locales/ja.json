@@ -278,5 +278,23 @@
     "invalid": "JSONパックの形式が正しくありません。",
     "clear": "追加分をリセット",
     "cleared": "追加分の例文をリセットしました。"
+  },
+  "gistSync": {
+    "title": "複数端末同期（GitHub Gist）",
+    "note": "ご自身の非公開 GitHub Gist を使って、PC・スマホ間でデータを自動マージ同期します。トークンはこのブラウザ内にのみ保存され、バックアップには含まれません。",
+    "createToken": "GitHub で gist 権限のみのトークンを発行する",
+    "tokenLabel": "GitHub Personal Access Token（gist スコープ）",
+    "saveAndSync": "保存して今すぐ同期",
+    "syncing": "同期中...",
+    "synced": "同期が完了しました。",
+    "syncNow": "Gist と同期する",
+    "disconnect": "連携を解除",
+    "error": {
+      "no_token": "トークンが未設定です。",
+      "auth": "トークンが無効、または gist 権限がありません。",
+      "network": "ネットワークエラーが発生しました。",
+      "http": "GitHub との通信でエラーが発生しました。",
+      "bad_data": "Gist 内のバックアップデータが正しくありません。"
+    }
   }
 }

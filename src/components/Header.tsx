@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
-import { BookOpen, Compass, HelpCircle, MapPin, Mountain, Search, Settings, Sparkles, X } from 'lucide-react';
+import { BookOpen, Compass, HelpCircle, MapPin, Mountain, RefreshCw, Search, Settings, Sparkles, X } from 'lucide-react';
 import { useAppStore, type GuideTopic } from '../stores/appStore';
+import { gistStorage } from '../storage/gistSync';
 
 export default function Header({ onOpenSearch }: { onOpenSearch: () => void }) {
   const { t } = useTranslation();
@@ -12,6 +13,9 @@ export default function Header({ onOpenSearch }: { onOpenSearch: () => void }) {
   const focusId = useAppStore((s) => s.focusId);
   const unfocus = useAppStore((s) => s.unfocus);
   const openGuide = useAppStore((s) => s.openGuide);
+  const syncStatus = useAppStore((s) => s.syncStatus);
+  const syncWithGist = useAppStore((s) => s.syncWithGist);
+  const hasGistToken = gistStorage.getToken() !== '';
 
   const currentTopic = (): GuideTopic => {
     if (tab === 'board' && focusId) return 'focus';
@@ -86,9 +90,21 @@ export default function Header({ onOpenSearch }: { onOpenSearch: () => void }) {
           <button type="button" className={tabClass(tab === 'history')} onClick={() => setTab('history')}>
             {t('tabs.history')}
           </button>
+          {hasGistToken && (
+            <button
+              type="button"
+              disabled={syncStatus === 'syncing'}
+              onClick={() => void syncWithGist()}
+              aria-label={t('gistSync.syncNow')}
+              title={t('gistSync.syncNow')}
+              className={`ml-auto ${tabClass(false)} disabled:opacity-40`}
+            >
+              <RefreshCw size={15} className={syncStatus === 'syncing' ? 'animate-spin text-[#0d9488]' : ''} />
+            </button>
+          )}
           <button
             type="button"
-            className={`ml-auto ${tabClass(false)}`}
+            className={`${hasGistToken ? '' : 'ml-auto '}${tabClass(false)}`}
             onClick={onOpenSearch}
             aria-label={t('quickSearch.open')}
           >
