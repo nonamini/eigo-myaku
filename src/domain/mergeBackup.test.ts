@@ -54,4 +54,29 @@ describe('mergeBackups', () => {
     expect(merged.edges).toHaveLength(2);
     expect(merged.sentences[0]?.wordIds).toEqual(['a', 'b']);
   });
+
+  it('merges and deduplicates customQuotes by text', () => {
+    const local: BackupData = {
+      version: 1,
+      exportedAt: 100,
+      nodes: [],
+      edges: [],
+      sentences: [],
+      customQuotes: [{ id: 'c1', text: 'He glanced at me.', author: 'Custom', category: 'everyday' }],
+    };
+    const remote: BackupData = {
+      version: 1,
+      exportedAt: 200,
+      nodes: [],
+      edges: [],
+      sentences: [],
+      customQuotes: [
+        { id: 'c1_dup', text: 'he glanced at me.', author: 'Custom', category: 'everyday' },
+        { id: 'c2', text: 'She put off the trip.', author: 'Custom', category: 'everyday' },
+      ],
+    };
+    const merged = mergeBackups(local, remote);
+    expect(merged.customQuotes).toHaveLength(2);
+    expect(merged.customQuotes?.map((q) => q.text)).toEqual(['he glanced at me.', 'She put off the trip.']);
+  });
 });

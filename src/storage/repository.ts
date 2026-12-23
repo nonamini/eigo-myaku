@@ -1,5 +1,6 @@
 import type { EigoMyakuDB } from './db';
 import type { BackupData, GraphEdge, GraphNode, Sentence } from '../types';
+import { addCustomQuotes, loadCustomQuotes } from './customQuotes';
 
 export class Repository {
   constructor(private readonly db: EigoMyakuDB) {}
@@ -35,12 +36,14 @@ export class Repository {
     const haveSentences = new Set(await this.db.sentences.toCollection().primaryKeys());
     const sentences = data.sentences.filter((s) => !haveSentences.has(s.id));
     await this.db.sentences.bulkPut(sentences);
+    if (data.customQuotes && data.customQuotes.length > 0) addCustomQuotes(data.customQuotes);
     return { nodes: nodes.length, edges: edges.length, sentences: sentences.length };
   }
 
   async exportAll(): Promise<BackupData> {
     const [nodes, edges, sentences] = await Promise.all([this.listNodes(), this.listEdges(), this.db.sentences.toArray()]);
-    return { version: 1, exportedAt: Date.now(), nodes, edges, sentences };
+    const customQuotes = loadCustomQuotes();
+    return { version: 1, exportedAt: Date.now(), nodes, edges, sentences, ...(customQuotes.length > 0 ? { customQuotes } : {}) };
   }
 
   async putAll(data: BackupData): Promise<void> {
@@ -49,6 +52,7 @@ export class Repository {
       this.db.edges.bulkPut(data.edges),
       this.db.sentences.bulkPut(data.sentences),
     ]);
+    if (data.customQuotes && data.customQuotes.length > 0) addCustomQuotes(data.customQuotes);
   }
 
   putSentence(sentence: Sentence): Promise<string> {

@@ -1,4 +1,5 @@
 import type { BackupData, GraphEdge, GraphNode, Sentence } from '../types';
+import type { DailyQuote } from '../data/dailyQuotes';
 
 export class InvalidBackupError extends Error {}
 
@@ -27,11 +28,17 @@ export function parseBackup(value: unknown): BackupData {
   for (const s of sentences) {
     if (!isRecord(s) || typeof s.id !== 'string' || typeof s.original !== 'string') throw new InvalidBackupError('bad sentence');
   }
+  const customQuotes = Array.isArray(value.customQuotes)
+    ? (value.customQuotes.filter(
+        (q): q is DailyQuote => isRecord(q) && typeof q.id === 'string' && typeof q.text === 'string' && q.text.trim() !== '',
+      ) as DailyQuote[])
+    : undefined;
   return {
     version: 1,
     exportedAt: typeof value.exportedAt === 'number' ? value.exportedAt : 0,
     nodes: nodes as GraphNode[],
     edges: edges as GraphEdge[],
     sentences: sentences as Sentence[],
+    ...(customQuotes && customQuotes.length > 0 ? { customQuotes } : {}),
   };
 }

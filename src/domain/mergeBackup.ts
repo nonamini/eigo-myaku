@@ -1,4 +1,5 @@
 import type { BackupData, GraphEdge, GraphNode, PhrasalVerbNode, Rank, Sentence, WordNode } from '../types';
+import type { DailyQuote } from '../data/dailyQuotes';
 
 const RANK_ORDER: Record<Rank, number> = { normal: 0, silver: 1, gold: 2 };
 const maxRank = (a: Rank, b: Rank): Rank => (RANK_ORDER[a] >= RANK_ORDER[b] ? a : b);
@@ -67,11 +68,19 @@ export function mergeBackups(local: BackupData, remote: BackupData): BackupData 
     sentMap.set(s.id, prev ? { ...prev, ...s, wordIds: unionStr(s.wordIds, prev.wordIds) } : s);
   }
 
+  const quoteMap = new Map<string, DailyQuote>();
+  for (const q of [...(remote.customQuotes ?? []), ...(local.customQuotes ?? [])]) {
+    const key = q.text.trim().toLowerCase();
+    if (key !== '' && !quoteMap.has(key)) quoteMap.set(key, q);
+  }
+  const customQuotes = [...quoteMap.values()];
+
   return {
     version: 1,
     exportedAt: Math.max(local.exportedAt, remote.exportedAt, Date.now()),
     nodes: [...nodeMap.values()],
     edges: [...edgeMap.values()],
     sentences: [...sentMap.values()],
+    ...(customQuotes.length > 0 ? { customQuotes } : {}),
   };
 }
