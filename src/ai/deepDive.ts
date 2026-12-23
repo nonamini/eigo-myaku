@@ -98,7 +98,7 @@ export function buildDeepDivePrompt(target: WordNode): string {
     'You are a vocabulary coach for a Japanese learner of English. Expand the network around ONE word, using only standard vocabulary up to roughly CEFR B2 / Eiken pre-1st grade.',
     `Target word: "${target.lemma}" (${target.pos}), meaning in this sense: ${target.jaSummary}`,
     'Return:',
-    '- nuanceNote: one or two Japanese sentences on the nuance of the target. onomatopoeia: Japanese mimetic words (katakana) that fit it. searchTags: Japanese hiragana/kanji search keys.',
+    '- nuanceNote: one or two Japanese sentences on the nuance of the target. onomatopoeia: ONLY genuine, natural Japanese mimetic/onomatopoeia words (katakana, e.g. ジロッと for glare, チラッと for glance). For abstract or general words (e.g. work, operate, decide) where no natural mimetic fits, return an empty array [] and never force awkward words. searchTags: Japanese hiragana/kanji search keys.',
     '- manner: up to 5 sibling words sharing the same core meaning but differing in manner/attitude (e.g. look -> glare, stare). modifierJa is the short difference in Japanese (e.g. "+ 怒り・敵意"), modifierEn its English gloss. aliases: other acceptable synonyms for the same slot.',
     '- phrasal: up to 3 common phrasal verbs built from the target plus a particle; particleCoreJa is the core image of the particle in Japanese; equivalent is a formal one-word verb (empty strings if none).',
     '- etymology: up to 2 Latin/Greek/Germanic word parts that appear in the target (or a related word); formula like "in- (中へ) + spect"; related: up to 4 other common words with the same part. Use an empty array if the word has no useful etymology.',

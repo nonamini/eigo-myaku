@@ -160,6 +160,7 @@ export default function FocusView({ focusId }: { focusId: string }) {
               )}
               {centerRank && centerRank !== 'normal' && (
                 <span
+                  title={t(`rank.tooltip.${centerRank}`)}
                   className={`inline-flex items-center gap-0.5 rounded-full px-2 py-0.5 text-xs font-semibold ${
                     centerRank === 'gold' ? 'bg-amber-100 text-amber-800' : 'bg-slate-200 text-slate-700'
                   }`}

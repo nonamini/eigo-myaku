@@ -33,7 +33,7 @@ function LockedCard({ node, edge }: { node: WordNode | PhrasalVerbNode; edge?: G
   const [missed, setMissed] = useState<string | null>(null);
   const [judging, setJudging] = useState(false);
   const [diffHint, setDiffHint] = useState<string | null>(null);
-  const [mode, setMode] = useState<Mode>('hint');
+  const [mode, setMode] = useState<Mode>('nohint');
   const [input, setInput] = useState('');
   const [feedback, setFeedback] = useState<string | null>(null);
   const canType = node.type === 'word';
@@ -97,8 +97,8 @@ function LockedCard({ node, edge }: { node: WordNode | PhrasalVerbNode; edge?: G
             onChange={(e) => setMode(e.target.value === 'nohint' ? 'nohint' : 'hint')}
             className="rounded-md border border-[#c7beab] bg-[#fffdf8] px-1.5 text-xs text-[#1b2a41]"
           >
-            <option value="hint">{t('solve.modeHint')}</option>
             <option value="nohint">{t('solve.modeNoHint')}</option>
+            <option value="hint">{t('solve.modeHint')}</option>
           </select>
           <button
             type="submit"
@@ -158,6 +158,7 @@ export default function NeighborCard({ node, edge, accent = 'core' }: Props) {
         <span className="flex items-center gap-1.5">
           {rank && rank !== 'normal' && (
             <span
+              title={t(`rank.tooltip.${rank}`)}
               className={`inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[10px] font-semibold ${
                 rank === 'gold' ? 'bg-amber-100 text-amber-800' : 'bg-slate-200 text-slate-700'
               }`}

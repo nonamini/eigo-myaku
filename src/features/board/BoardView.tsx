@@ -76,6 +76,7 @@ export default function BoardView() {
               )}
               {n.rank !== 'normal' && (
                 <span
+                  title={t(`rank.tooltip.${n.rank}`)}
                   className={`inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[10px] font-semibold ${
                     n.rank === 'gold' ? 'bg-amber-100 text-amber-800' : 'bg-slate-200 text-slate-700'
                   }`}
